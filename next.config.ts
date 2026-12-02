@@ -25,10 +25,15 @@ const nextConfig: NextConfig = demo
       turbopack,
     }
   : {
-      cacheComponents: true,
-      partialPrefetching: true,
+      // No cacheComponents / partialPrefetching: OpenNext on Workers does not support them yet
+      // (pages hang with a cross-request promise error), and no page uses "use cache".
       pageExtensions: ["srv.tsx", "srv.ts", "tsx", "ts"],
       turbopack,
     };
 
 export default nextConfig;
+
+// `next dev` for the real store gets the Workers bindings (D1 orders, R2 book PDF) from wrangler's local simulation.
+if (!demo && process.env.NODE_ENV === "development") {
+  void import("@opennextjs/cloudflare").then((m) => m.initOpenNextCloudflareForDev());
+}

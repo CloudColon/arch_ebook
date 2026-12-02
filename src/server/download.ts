@@ -1,14 +1,13 @@
 import "server-only";
 import crypto from "node:crypto";
-import path from "node:path";
 import { book, business, formatINR } from "@/content/book";
 import type { Order } from "./orders";
 
 // The book PDF is sold as a 24-hour signed link: "<orderId>.<expiresAtSeconds>.<hmac>".
-// The file lives outside public/ so it can only be fetched through /api/download.
+// The file lives in the R2 bucket bound as BOOKS, never in public/, so it can only be fetched through /api/download.
 
 export const DOWNLOAD_HOURS = 24;
-export const bookPdfPath = () => path.resolve(process.cwd(), process.env.BOOK_PDF_PATH ?? "private/ai-blueprint.pdf");
+export const BOOK_PDF_KEY = "ai-blueprint.pdf";
 
 function sign(payload: string) {
   const s = process.env.ACCESS_SECRET;

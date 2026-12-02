@@ -1,7 +1,7 @@
-import { promises as fs } from "node:fs";
 import { NextResponse } from "next/server";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getOrder } from "@/server/orders";
-import { bookPdfPath, readDownloadToken } from "@/server/download";
+import { BOOK_PDF_KEY, readDownloadToken } from "@/server/download";
 
 // GET /api/download?t=<token>: the book PDF for a paid order, while its 24-hour link is valid.
 export async function GET(req: Request) {
@@ -15,16 +15,15 @@ export async function GET(req: Request) {
   const order = await getOrder(token.orderId);
   if (order?.status !== "paid") return new NextResponse("This order is not paid.", { status: 403 });
 
-  let file: Buffer;
-  try {
-    file = await fs.readFile(bookPdfPath());
-  } catch {
-    console.error("[download] book PDF missing at", bookPdfPath());
+  const file = await (await getCloudflareContext({ async: true })).env.BOOKS.get(BOOK_PDF_KEY);
+  if (!file) {
+    console.error(`[download] ${BOOK_PDF_KEY} missing from the BOOKS bucket`);
     return new NextResponse("The download is not available right now. Please try again later.", { status: 503 });
   }
-  return new NextResponse(new Uint8Array(file), {
+  return new NextResponse(file.body, {
     headers: {
       "content-type": "application/pdf",
+      "content-length": String(file.size),
       "content-disposition": 'attachment; filename="AI-Blueprint.pdf"',
       "cache-control": "private, no-store",
     },

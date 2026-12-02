@@ -50,5 +50,10 @@ next-env.d.ts
 # local data (orders)
 /data/
 
-# the paid book PDF, served only through /api/download
+# local copy of the paid book PDF (the live one is in R2)
 /private/
+
+# cloudflare (OpenNext build output, wrangler local state, local secrets)
+.open-next
+.wrangler
+.dev.vars

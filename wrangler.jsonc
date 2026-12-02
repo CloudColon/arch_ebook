@@ -1,0 +1,38 @@
+// Cloudflare Workers deployment of the real store, built by the OpenNext adapter (see open-next.config.ts).
+// Workers Builds runs `npx opennextjs-cloudflare build` then `npx wrangler deploy` on every push to main.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the Worker's name in the Cloudflare dashboard (timonalma81 account).
+  "name": "knowledgebag",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  // Add these when the store is ready to go live; Cloudflare then creates the DNS records itself.
+  // "routes": [
+  //   { "pattern": "knowledgebag.in", "custom_domain": true },
+  //   { "pattern": "www.knowledgebag.in", "custom_domain": true }
+  // ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "knowledgebag" }],
+  // Orders. Schema in migrations/; apply with `npx wrangler d1 migrations apply knowledgebag --remote`.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "knowledgebag",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // The paid book PDF (key ai-blueprint.pdf), served only through /api/download.
+  "r2_buckets": [{ "binding": "BOOKS", "bucket_name": "knowledgebag-books" }],
+  // Not secrets. ACCESS_SECRET, payment keys and RESEND_API_KEY are Secrets in the dashboard
+  // (Settings -> Variables and Secrets); locally they come from .dev.vars.
+  "vars": {
+    "SITE_URL": "https://knowledgebag.timonalma81.workers.dev"
+  },
+  "observability": { "enabled": true }
+}

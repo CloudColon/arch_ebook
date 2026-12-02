@@ -32,7 +32,7 @@ export function RestoreForm() {
       router.push("/read/1");
       return;
     }
-    const json = await res?.json().catch(() => null);
+    const json = (await res?.json().catch(() => null)) as { error?: string } | null | undefined;
     setError(json?.error ?? "Could not reach the server. Please try again.");
     setBusy(false);
   }

@@ -75,14 +75,14 @@ export function CheckoutForm() {
     }
     try {
       const res = await fetch("/api/orders", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
-      const json = await res.json();
+      const json = (await res.json()) as { errors?: Record<string, string>; start?: Start };
       if (!res.ok) {
         setErrors(json.errors ?? { form: "Something went wrong. Please try again." });
         setBusy(false);
         return;
       }
       clear();
-      const start = json.start as Start;
+      const start = json.start!;
       if (start.kind === "redirect") {
         window.location.assign(start.url);
       } else {

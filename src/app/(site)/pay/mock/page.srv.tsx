@@ -4,6 +4,9 @@ import { formatINR } from "@/content/book";
 import { getOrder } from "@/server/orders";
 import { isMockPayments } from "@/server/payments";
 
+// Reads ?order= on every request.
+export const dynamic = "force-dynamic";
+
 // Stand-in for the bank's payment page while ICICI is being set up. Not reachable when PAYMENT_PROVIDER=icici.
 export default function MockPayPage(props: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   return (

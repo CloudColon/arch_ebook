@@ -121,8 +121,8 @@ export const authorBio = {
 export const business = {
   legalName: "Zotohin Private Limited", // the company that operates the KnowledgeBag brand
   brand: "KnowledgeBag",
-  domain: "knowledgebag.com",
-  url: "https://www.knowledgebag.com",
+  domain: "knowledgebag.in",
+  url: "https://knowledgebag.in",
   addressLines: ["247, Anoop Nagar", "Indore, Madhya Pradesh – 452018", "India"],
   email: "hello@knowledgebag.in", // PLACEHOLDER: confirm mailbox exists
   phone: "+91 98272 36590",

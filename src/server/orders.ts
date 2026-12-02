@@ -1,10 +1,9 @@
 import "server-only";
-import { promises as fs } from "node:fs";
-import path from "node:path";
 import crypto from "node:crypto";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
-// A small JSON-file order store. Fine for launch traffic on a single server;
-// swap for Postgres or SQLite when there is more than one instance.
+// Orders live in Cloudflare D1 (binding DB, schema in migrations/). Each row holds the order as JSON;
+// `next dev` and `wrangler dev` use a local D1 file under .wrangler/.
 
 export type OrderStatus = "pending" | "paid" | "failed";
 
@@ -26,29 +25,8 @@ export type Order = {
   termsVersion?: string; // the terms' "last updated" date they agreed to
 };
 
-const FILE = path.join(process.cwd(), "data", "orders.json");
-let queue: Promise<unknown> = Promise.resolve();
-
-async function readAll(): Promise<Order[]> {
-  try {
-    return JSON.parse(await fs.readFile(FILE, "utf8")) as Order[];
-  } catch {
-    return [];
-  }
-}
-
-async function writeAll(orders: Order[]) {
-  await fs.mkdir(path.dirname(FILE), { recursive: true });
-  const tmp = `${FILE}.${process.pid}.tmp`;
-  await fs.writeFile(tmp, JSON.stringify(orders, null, 2));
-  await fs.rename(tmp, FILE);
-}
-
-// Serialise writes inside this process so two callbacks cannot overwrite each other.
-function locked<T>(fn: () => Promise<T>): Promise<T> {
-  const next = queue.then(fn, fn);
-  queue = next.catch(() => undefined);
-  return next;
+async function db() {
+  return (await getCloudflareContext({ async: true })).env.DB;
 }
 
 export function newOrderId() {
@@ -57,26 +35,24 @@ export function newOrderId() {
 }
 
 export async function createOrder(o: Omit<Order, "id" | "status" | "createdAt">) {
-  return locked(async () => {
-    const orders = await readAll();
-    const order: Order = { ...o, id: newOrderId(), status: "pending", createdAt: new Date().toISOString() };
-    orders.push(order);
-    await writeAll(orders);
-    return order;
-  });
+  const order: Order = { ...o, id: newOrderId(), status: "pending", createdAt: new Date().toISOString() };
+  await (await db())
+    .prepare("INSERT INTO orders (id, email, data, created_at) VALUES (?, ?, ?, ?)")
+    .bind(order.id, order.email, JSON.stringify(order), order.createdAt)
+    .run();
+  return order;
 }
 
 export async function getOrder(id: string) {
-  return (await readAll()).find((o) => o.id === id);
+  const row = await (await db()).prepare("SELECT data FROM orders WHERE id = ?").bind(id).first<{ data: string }>();
+  return row ? (JSON.parse(row.data) as Order) : undefined;
 }
 
+// json_patch merges in one statement, so two gateway callbacks cannot overwrite each other's fields.
 export async function updateOrder(id: string, patch: Partial<Order>) {
-  return locked(async () => {
-    const orders = await readAll();
-    const i = orders.findIndex((o) => o.id === id);
-    if (i === -1) return undefined;
-    orders[i] = { ...orders[i], ...patch };
-    await writeAll(orders);
-    return orders[i];
-  });
+  const row = await (await db())
+    .prepare("UPDATE orders SET data = json_patch(data, ?) WHERE id = ? RETURNING data")
+    .bind(JSON.stringify(patch), id)
+    .first<{ data: string }>();
+  return row ? (JSON.parse(row.data) as Order) : undefined;
 }
