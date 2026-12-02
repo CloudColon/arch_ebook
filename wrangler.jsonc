@@ -8,11 +8,11 @@
   "compatibility_date": "2026-09-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "workers_dev": true,
-  // Add these when the store is ready to go live; Cloudflare then creates the DNS records itself.
-  // "routes": [
-  //   { "pattern": "knowledgebag.in", "custom_domain": true },
-  //   { "pattern": "www.knowledgebag.in", "custom_domain": true }
-  // ],
+  // Cloudflare creates and owns the DNS records for these two names.
+  "routes": [
+    { "pattern": "knowledgebag.in", "custom_domain": true },
+    { "pattern": "www.knowledgebag.in", "custom_domain": true }
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
@@ -23,16 +23,17 @@
     {
       "binding": "DB",
       "database_name": "knowledgebag",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "9b7648b1-dda9-43eb-b84b-86760058c8da",
       "migrations_dir": "migrations"
     }
   ],
   // The paid book PDF (key ai-blueprint.pdf), served only through /api/download.
-  "r2_buckets": [{ "binding": "BOOKS", "bucket_name": "knowledgebag-books" }],
+  // Uncomment once R2 is enabled in the dashboard and `npx wrangler r2 bucket create knowledgebag-books` has run.
+  // "r2_buckets": [{ "binding": "BOOKS", "bucket_name": "knowledgebag-books" }],
   // Not secrets. ACCESS_SECRET, payment keys and RESEND_API_KEY are Secrets in the dashboard
   // (Settings -> Variables and Secrets); locally they come from .dev.vars.
   "vars": {
-    "SITE_URL": "https://knowledgebag.timonalma81.workers.dev"
+    "SITE_URL": "https://knowledgebag.in"
   },
   "observability": { "enabled": true }
 }

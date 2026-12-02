@@ -15,9 +15,11 @@ export async function GET(req: Request) {
   const order = await getOrder(token.orderId);
   if (order?.status !== "paid") return new NextResponse("This order is not paid.", { status: 403 });
 
-  const file = await (await getCloudflareContext({ async: true })).env.BOOKS.get(BOOK_PDF_KEY);
+  // BOOKS is unbound until R2 is enabled on the account (see wrangler.jsonc).
+  const bucket = (await getCloudflareContext({ async: true })).env.BOOKS as R2Bucket | undefined;
+  const file = await bucket?.get(BOOK_PDF_KEY);
   if (!file) {
-    console.error(`[download] ${BOOK_PDF_KEY} missing from the BOOKS bucket`);
+    console.error(`[download] ${BOOK_PDF_KEY} missing (BOOKS bucket ${bucket ? "bound" : "not bound"})`);
     return new NextResponse("The download is not available right now. Please try again later.", { status: 503 });
   }
   return new NextResponse(file.body, {
