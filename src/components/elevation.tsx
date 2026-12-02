@@ -16,7 +16,7 @@ export function Elevation() {
       <div className="mx-auto grid max-w-[1320px] gap-14 px-4 py-20 md:grid-cols-12 md:px-8 md:py-28">
         <div className="md:col-span-4">
           <Reveal>
-            <SectionMark n="I">The contents</SectionMark>
+            <SectionMark n="II">The contents</SectionMark>
             <h2 className="display mt-5 text-5xl leading-[1.04] md:text-6xl">What&rsquo;s inside {book.title}?</h2>
             <p className="mt-5 max-w-[40ch] leading-relaxed text-ink-2">
               Ten chapters, from the first brief to the final presentation. Start at the ground floor: chapter one is free to read on this page.

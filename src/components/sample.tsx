@@ -16,7 +16,7 @@ export function Sample() {
     <section id="sample" className="border-b border-line bg-sheet">
       <div className="mx-auto max-w-[1320px] px-4 py-20 md:px-8 md:py-28">
         <header className="md:ml-[8.333%]">
-          <SectionMark n="II">Look inside the book</SectionMark>
+          <SectionMark n="III">Look inside the book</SectionMark>
           <Link href="/ai-blueprint-sample.pdf" download prefetch={false} className="btn btn-line mt-6">
             Download free sample (PDF)
           </Link>

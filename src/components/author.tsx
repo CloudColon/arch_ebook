@@ -19,7 +19,7 @@ export function Author() {
           />
         </Reveal>
         <Reveal className="md:col-span-6 md:col-start-7" delay={0.1}>
-          <SectionMark n="IV">The author</SectionMark>
+          <SectionMark n="V">The author</SectionMark>
           <h2 className="display mt-5 text-5xl leading-[1.04] md:text-6xl">{book.authorTitle}</h2>
           <p className="mt-6 max-w-[48ch] text-xl leading-relaxed">{authorBio.short}</p>
           {authorBio.long.map((p) => (

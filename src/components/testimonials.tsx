@@ -8,7 +8,7 @@ export function Testimonials() {
     <section id="reviews" className="border-b border-line">
       <div className="mx-auto grid max-w-[1320px] gap-14 px-4 py-20 md:grid-cols-12 md:px-8 md:py-28">
         <Reveal className="md:col-span-7">
-          <SectionMark n="III">What readers say</SectionMark>
+          <SectionMark n="IV">What readers say</SectionMark>
           <h2 className="sr-only">What readers say</h2>
           <figure className="mt-8">
             <span aria-hidden className="block font-display text-8xl leading-[0.6] text-gold">“</span>

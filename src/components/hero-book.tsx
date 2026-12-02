@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 import { animate, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { book } from "@/content/book";
 import { BookCover } from "./book-cover";
+import { BookBody, FrontBoardEdges } from "./book-3d";
 import { BuyPage, ChapterOpener, LEAVES } from "./inside-pages";
 
-// The hero book. It tilts toward the pointer, and a click swings
+// The hero book, a hardcover seen from a little above with its spine turned toward you. It tilts toward the pointer, and a click swings
 // the cover open on its spine to the Chapter 01 spread. From there the visitor turns pages like a real book: click the
 // right-hand page to turn it over, the left-hand page to turn it back.
 
@@ -25,17 +26,19 @@ export function HeroBook() {
     setTurned(0);
   };
 
-  // Closed: three-quarter view that follows the pointer. Open: almost face-on so the page reads.
-  const rotateY = useSpring(useTransform([px, openness], ([p, o]: number[]) => (-24 + p * 16) * (1 - o) + (-4 + p * 4) * o), {
+  // Closed: three-quarter view of the spine that follows the pointer. Open: almost face-on so the page reads.
+  const rotateY = useSpring(useTransform([px, openness], ([p, o]: number[]) => (24 - p * 14) * (1 - o) + (-4 + p * 4) * o), {
     stiffness: 120,
     damping: 18,
   });
-  const rotateX = useSpring(useTransform([py, openness], ([p, o]: number[]) => (4 - p * 10) * (1 - o) + (2 - p * 3) * o), {
+  const rotateX = useSpring(useTransform([py, openness], ([p, o]: number[]) => (-11 - p * 6) * (1 - o) + (2 - p * 3) * o), {
     stiffness: 120,
     damping: 18,
   });
   const coverAngle = useTransform(openness, [0, 1], [0, -138]);
   const shiftX = useTransform(openness, [0, 1], ["0%", "24%"]);
+  // The camera sits above the closed book so the top page edge shows, and drops to eye level once it is open.
+  const perspectiveOrigin = useTransform(openness, [0, 1], ["50% -70%", "50% 50%"]);
 
   useEffect(() => {
     const c = animate(openness, open ? 1 : 0, reduce ? { duration: 0 } : { type: "spring", stiffness: 70, damping: 16 });
@@ -71,33 +74,28 @@ export function HeroBook() {
         py.set(0);
       }}
     >
-      <div className="relative pb-6 pr-14">
-        <div style={{ perspective: 1600 }}>
+      <div className="relative pb-10 pl-10 pr-4">
+        {/* Contact shadow on the table */}
+        <div
+          className="pointer-events-none absolute inset-x-[6%] bottom-3 h-14 rounded-[50%] bg-[radial-gradient(closest-side,rgb(42_30_22/0.38),transparent)] blur-md"
+          aria-hidden
+        />
+        <motion.div style={{ perspective: 1800, perspectiveOrigin }}>
           <motion.div
-            className="pointer-events-none relative [transform-style:preserve-3d]"
+            className="b3 pointer-events-none relative [transform-style:preserve-3d]"
             style={{ rotateY, rotateX, x: shiftX }}
             initial={reduce ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
           >
-            <span
-              className="book-spine flex items-center justify-center"
-              style={{ background: "linear-gradient(90deg, #2a1c16, #4a3328 40%, #33231b)" }}
-              aria-hidden
-            >
-              <span className="rotate-180 whitespace-nowrap text-[15px] font-extrabold uppercase tracking-[0.08em] text-[#f5f2ea] [writing-mode:vertical-rl]">
-                {book.title}
-              </span>
-            </span>
-            <span className="book-pages" aria-hidden />
+            <BookBody />
 
             {/* Last page, under every leaf */}
-            <div
-              className="pointer-events-auto relative aspect-[2/3] shadow-[18px_30px_50px_-24px_rgb(42_44_48/0.5)]"
-              style={{ transform: `translateZ(-${LEAVES.length + 2}px)` }}
-              inert={!open}
-            >
-              <BuyPage onRead={close} />
+            {/* Pages sit inside the boards, so every page is inset by the overhang (--o) except at the spine. */}
+            <div className="relative aspect-[2/3]" style={{ transform: `translateZ(-${LEAVES.length + 2}px)` }} inert={!open}>
+              <div className="pointer-events-auto absolute bottom-[var(--o)] left-0 right-[var(--o)] top-[var(--o)]">
+                <BuyPage onRead={close} />
+              </div>
             </div>
 
             {/* Turnable leaves, printed on both sides. Painted last-first so the first leaf is on top. */}
@@ -125,7 +123,7 @@ export function HeroBook() {
                         else if (canReturn) setTurned(k);
                       }
                     }}
-                    className={`pointer-events-auto absolute inset-0 origin-left [transform-style:preserve-3d] ${canTurn || canReturn ? "cursor-pointer" : ""}`}
+                    className={`pointer-events-auto absolute bottom-[var(--o)] left-0 right-[var(--o)] top-[var(--o)] origin-left [transform-style:preserve-3d] ${canTurn || canReturn ? "cursor-pointer" : ""}`}
                     style={{ z: isTurned ? 0 : -1 - k }}
                     animate={{ rotateY: isTurned ? turnedAngle(k) : 0 }}
                     transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 60, damping: 15 }}
@@ -159,21 +157,18 @@ export function HeroBook() {
             >
               <div className="absolute inset-0 [backface-visibility:hidden]">
                 <BookCover />
-                <div
-                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(100deg,rgba(255,250,235,0.22)_0%,transparent_55%,rgba(42,44,48,0.10)_100%)]"
-                  aria-hidden
-                />
+                <span className="b3-gloss" aria-hidden />
               </div>
               <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)]">
                 <ChapterOpener n={1} />
               </div>
+              <FrontBoardEdges />
             </motion.div>
           </motion.div>
-        </div>
-
+        </motion.div>
       </div>
 
-      <div className="annot mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 pr-14">
+      <div className="annot mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 pl-10">
         {open ? (
           <>
             <span>Click the right page to turn it, the left page to go back</span>

@@ -15,7 +15,7 @@ const faqs = [
   },
   {
     q: "Can I download a PDF?",
-    a: "The book is read online only, which lets us send corrections straight into your copy.",
+    a: "Yes. After payment we email you a link to download the PDF, and the link works for 24 hours. You can also read the book online any time.",
   },
   {
     q: "What if the payment fails?",
@@ -40,7 +40,7 @@ export function Colophon() {
     <section id="publication" className="border-b border-line">
       <div className="mx-auto grid max-w-[1320px] gap-16 px-4 py-20 md:grid-cols-12 md:px-8 md:py-28">
         <Reveal className="md:col-span-7">
-          <SectionMark n="VI">Publication</SectionMark>
+          <SectionMark n="VII">Publication</SectionMark>
           <h2 className="display mt-5 text-5xl leading-[1.04] md:text-6xl">Publication details</h2>
           <dl className="mt-10 grid grid-cols-1 border-l border-t border-line sm:grid-cols-2">
             {rows.map(([k, v], i) => (

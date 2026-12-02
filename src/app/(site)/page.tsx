@@ -1,4 +1,5 @@
 import { Hero } from "@/components/hero";
+import { Workflow } from "@/components/workflow";
 import { Elevation } from "@/components/elevation";
 import { Sample } from "@/components/sample";
 import { Testimonials } from "@/components/testimonials";
@@ -10,6 +11,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Workflow />
       <Elevation />
       <Sample />
       <Testimonials />
