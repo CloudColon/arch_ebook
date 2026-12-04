@@ -1,6 +1,6 @@
 import type { PaymentProvider } from "./types";
 
-// Test gateway so the whole buy-and-read flow works before ICICI credentials arrive.
+// Test gateway so the whole buy-and-read flow works before the Cashfree keys arrive.
 // Only active when PAYMENT_PROVIDER=mock.
 export const mockProvider: PaymentProvider = {
   name: "mock",

@@ -1,12 +1,11 @@
-// Everything a visitor reads about the book, the author and the business lives here.
+// Everything a visitor reads about the book and the business lives here. The book is published under the
+// KnowledgeBag name only: no author is named anywhere on the site, in the PDFs or in emails.
 // Values marked PLACEHOLDER must be replaced with the owner's real details before launch.
 
 export const book = {
   id: "thresholds-ebook",
   title: "AI Blueprint",
   subtitle: "100 ready-to-use ChatGPT prompts for design, planning and project delivery",
-  author: "Snehal Sontakke",
-  authorTitle: "Ar. Snehal Sontakke",
   pitch:
     "100 ready-to-use ChatGPT prompts that help architects, interior designers, civil engineers, 3D visualisers and students plan, design, document and deliver projects faster.",
   pricePaise: 64900, // PLACEHOLDER (₹649, inclusive of GST)
@@ -20,8 +19,6 @@ export const book = {
   isbn: "Assigned at launch", // PLACEHOLDER
   publisher: "KnowledgeBag",
   typeset: "Cormorant Garamond, Newsreader and Archivo",
-  cover: "Ar. Snehal Sontakke", // PLACEHOLDER
-  editor: "Anjali Bhide", // PLACEHOLDER
 } as const;
 
 export type Book = typeof book;
@@ -88,20 +85,14 @@ export const testimonials = [
     role: "Founder, Atelier Qureshi",
   },
   {
-    quote: "She writes the way she builds. Nothing extra, and every line carries load.",
+    quote: "Nothing extra, and every prompt carries load. It reads like a senior architect's checklist.",
     name: "Prof. Dev Malhotra", // PLACEHOLDER
     role: "Professor of Architecture",
   },
 ] as const;
 
-export const authorBio = {
-  // PLACEHOLDER: the owner's real biography
-  short:
-    "Snehal Sontakke is an architect designing homes, schools and small public buildings across western India.",
-  long: [
-    "AI Blueprint is her handbook for using ChatGPT as a working partner on real projects. The 100 prompts follow a project from briefing and site analysis through design development, interiors, documentation, visualisation, costing, approvals and delivery. Each one gives you the purpose, the inputs to prepare, a copy-ready prompt, a sample output and tips to refine it.",
-  ],
-  // Who the book helps, and how. Shown under the author's bio.
+// Who the book helps, and how. Shown in the "Who it's for" section.
+export const audience = {
   helps: [
     { who: "Students", how: "Turn a studio brief into a clear programme, area schedule and concept, and learn how professionals structure each stage of a project." },
     { who: "Architects", how: "Draft briefs, site analyses, façade options, specifications and client presentations in minutes, and spend the saved hours on design." },
@@ -110,20 +101,14 @@ export const authorBio = {
     { who: "3D visualisers", how: "Write render prompts for exteriors and interiors with the right lighting, mood, materials and seasons, and improve images for clients." },
     { who: "Consultants, firms and freelancers", how: "Standardise how your team briefs, documents and communicates, so every project starts from a proven workflow." },
   ],
-  facts: [
-    { label: "In practice since", value: "2004" }, // PLACEHOLDER
-    { label: "Studio", value: "Pune, Maharashtra" }, // PLACEHOLDER
-    { label: "Work", value: "Homes, schools, civic" }, // PLACEHOLDER
-  ],
 };
 
 // Business and legal details shown in the footer, contact page and policies.
 export const business = {
-  legalName: "Zotohin Private Limited", // the company that operates the KnowledgeBag brand
+  legalName: "Zotohin Private Limited", // the company that operates the KnowledgeBag brand. Its address is kept off the site.
   brand: "KnowledgeBag",
   domain: "knowledgebag.in",
   url: "https://knowledgebag.in",
-  addressLines: ["247, Anoop Nagar", "Indore, Madhya Pradesh – 452018", "India"],
   email: "hello@knowledgebag.in", // PLACEHOLDER: confirm mailbox exists
   phone: "+91 98272 36590",
   phoneHref: "+919827236590",

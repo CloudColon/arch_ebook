@@ -3,7 +3,7 @@ import { Workflow } from "@/components/workflow";
 import { Elevation } from "@/components/elevation";
 import { Sample } from "@/components/sample";
 import { Testimonials } from "@/components/testimonials";
-import { Author } from "@/components/author";
+import { Audience } from "@/components/audience";
 import { Pricing } from "@/components/pricing";
 import { Colophon } from "@/components/colophon";
 
@@ -15,7 +15,7 @@ export default function Home() {
       <Elevation />
       <Sample />
       <Testimonials />
-      <Author />
+      <Audience />
       <Pricing />
       <Colophon />
     </>

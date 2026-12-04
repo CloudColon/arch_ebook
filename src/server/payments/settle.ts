@@ -10,7 +10,7 @@ export async function settlePayment(result: PaymentResult, origin: string) {
   const order = await getOrder(result.orderId);
   if (!order) return null;
   const wasPaid = order.status === "paid";
-  if (!wasPaid) {
+  if (!wasPaid && result.status !== "pending") {
     await updateOrder(order.id, {
       status: result.status,
       providerRef: result.providerRef,

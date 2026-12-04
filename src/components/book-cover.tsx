@@ -18,7 +18,7 @@ export function BookCover({ className = "" }: { className?: string }) {
     <div
       className={`@container relative flex aspect-[2/3] flex-col overflow-hidden font-sans ${className}`}
       style={{ backgroundColor: CREAM, color: INK }}
-      aria-label={`${book.title} by ${book.authorTitle}, cover`}
+      aria-label={`${book.title} by ${book.publisher}, cover`}
       role="img"
     >
       {/* Title panel */}

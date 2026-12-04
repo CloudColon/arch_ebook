@@ -54,7 +54,7 @@ export function CartDrawer() {
                   <BookCover className="w-24 shrink-0 shadow-[0_10px_30px_-12px_rgb(var(--shadow)/0.45)]" />
                   <div className="flex flex-1 flex-col">
                     <p className="font-semibold">{book.title}</p>
-                    <p className="text-sm text-ink-2">{book.authorTitle}</p>
+                    <p className="text-sm text-ink-2">{book.publisher}</p>
                     <p className="annot mt-1">Ebook, read online</p>
                     <div className="mt-auto flex items-end justify-between pt-4">
                       <button type="button" onClick={() => remove()} className="text-sm text-ink-2 underline underline-offset-4 hover:text-ink">

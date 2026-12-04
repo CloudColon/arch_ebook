@@ -11,7 +11,7 @@ const plexMono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"
 
 export const metadata: Metadata = {
   metadataBase: new URL(business.url),
-  title: { default: `${book.title} by ${book.author} | ${business.brand}`, template: `%s | ${business.brand}` },
+  title: { default: `${book.title}: 100 ChatGPT prompts for architects and designers | ${business.brand}`, template: `%s | ${business.brand}` },
   description: book.pitch,
   openGraph: { title: `${book.title}: ${book.subtitle}`, description: book.pitch, siteName: business.brand, type: "book" },
 };

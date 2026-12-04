@@ -45,7 +45,7 @@ export default function RefundsPage() {
           h: "How refunds are paid",
           body: (
             <p>
-              Approved refunds go back to the original payment method through ICICI Bank within 5 to 7 working days. Your bank may take a few more
+              Approved refunds go back to the original payment method through Cashfree Payments within 5 to 7 working days. Your bank may take a few more
               days to show it. Access to the book ends when a refund is issued.
             </p>
           ),

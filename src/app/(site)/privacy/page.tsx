@@ -17,7 +17,7 @@ export default function PrivacyPage() {
             <>
               <p>When you buy: your name, email address and mobile number, the order amount, and the payment reference returned by the bank.</p>
               <p>When you read: a secure cookie that keeps the book unlocked, and your reading preferences and position, stored in your own browser.</p>
-              <p>We do not collect or store card numbers, UPI IDs, bank details or passwords. These go directly to ICICI Bank.</p>
+              <p>We do not collect or store card numbers, UPI IDs, bank details or passwords. These go directly to our payment gateway, Cashfree Payments.</p>
             </>
           ),
         },
@@ -36,7 +36,7 @@ export default function PrivacyPage() {
           h: "Who we share it with",
           body: (
             <p>
-              ICICI Bank, to process the payment, and our hosting and email providers, who process data only on our instructions. We do not sell
+              Cashfree Payments, to process the payment, and our hosting and email providers, who process data only on our instructions. We do not sell
               or rent your data, and we do not share it for advertising.
             </p>
           ),

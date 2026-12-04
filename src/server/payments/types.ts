@@ -3,11 +3,12 @@ import type { Order } from "../orders";
 // What the browser should do to start a payment.
 export type PaymentStart =
   | { kind: "redirect"; url: string }
-  | { kind: "form"; action: string; method: "POST" | "GET"; fields: Record<string, string> };
+  | { kind: "form"; action: string; method: "POST" | "GET"; fields: Record<string, string> }
+  | { kind: "cashfree"; sessionId: string; mode: "sandbox" | "production" };
 
 export type PaymentResult = {
   orderId: string;
-  status: "paid" | "failed";
+  status: "paid" | "failed" | "pending"; // pending: the gateway has no final answer yet
   providerRef?: string;
 };
 

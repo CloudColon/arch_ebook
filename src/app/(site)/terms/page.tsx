@@ -28,10 +28,6 @@ export default function TermsPage() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="inline font-semibold text-ink">Address: </dt>
-                  <dd className="inline">{business.addressLines.join(", ")}</dd>
-                </div>
-                <div>
                   <dt className="inline font-semibold text-ink">Email: </dt>
                   <dd className="inline">
                     <a href={`mailto:${business.email}`} className={link}>
@@ -197,7 +193,6 @@ export default function TermsPage() {
                     {business.email}
                   </a>
                 </p>
-                <p>Address: {business.addressLines.join(", ")}</p>
                 {business.grievanceOfficer && <p>Grievance Officer: {business.grievanceOfficer}</p>}
                 {business.grievancePhone && (
                   <p>

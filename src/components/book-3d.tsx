@@ -45,7 +45,7 @@ function Spine() {
       <span className="flex min-h-0 flex-1 items-center gap-[1.6cqh] whitespace-nowrap py-[5cqh] [writing-mode:vertical-rl]">
         <span className="text-[2.6cqh] font-extrabold uppercase tracking-[0.1em]">{book.title}</span>
         <span className="text-[1.8cqh] text-[#b39552]">—</span>
-        <span className="text-[1.75cqh] font-semibold uppercase tracking-[0.18em] opacity-80">{book.authorTitle}</span>
+        <span className="text-[1.75cqh] font-semibold uppercase tracking-[0.18em] opacity-80">100 ChatGPT prompts</span>
       </span>
       <span className="text-[1.4cqh] font-bold uppercase tracking-[0.16em] [writing-mode:vertical-rl]" style={{ color: CREAM }}>
         {book.publisher}

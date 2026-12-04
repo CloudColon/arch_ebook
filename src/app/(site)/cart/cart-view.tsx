@@ -26,7 +26,7 @@ export function CartView() {
             <BookCover className="w-24 shrink-0" />
             <div className="flex flex-1 flex-col">
               <p className="text-lg font-semibold">{book.title}</p>
-              <p className="text-ink-2">{book.authorTitle}</p>
+              <p className="text-ink-2">{book.publisher}</p>
               <p className="annot mt-1">Ebook, read online</p>
               <div className="mt-auto flex items-end justify-between">
                 <button type="button" onClick={() => remove()} className="text-sm text-ink-2 underline underline-offset-4 hover:text-ink">

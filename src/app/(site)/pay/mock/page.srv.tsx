@@ -7,7 +7,7 @@ import { isMockPayments } from "@/server/payments";
 // Reads ?order= on every request.
 export const dynamic = "force-dynamic";
 
-// Stand-in for the bank's payment page while ICICI is being set up. Not reachable when PAYMENT_PROVIDER=icici.
+// Stand-in for the gateway's payment page while Cashfree is being set up. Only reachable when PAYMENT_PROVIDER=mock.
 export default function MockPayPage(props: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   return (
     <div className="mx-auto max-w-[520px] px-4 py-16 md:py-24">

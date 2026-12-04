@@ -26,13 +26,10 @@ const faqs = [
 export function Colophon() {
   const rows = [
     ["Title", `${book.title}: ${book.subtitle}`],
-    ["Author", book.authorTitle],
     ["Publisher", business.brand],
     ["Edition", book.edition],
     ["ISBN", book.isbn],
     ["Language", book.language],
-    ["Editor", book.editor],
-    ["Cover", book.cover],
     ["Typeset in", book.typeset],
   ];
 

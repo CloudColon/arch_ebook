@@ -12,7 +12,28 @@ import { cleanBuyer } from "@/lib/validate";
 
 type Start =
   | { kind: "redirect"; url: string }
-  | { kind: "form"; action: string; method: "POST" | "GET"; fields: Record<string, string> };
+  | { kind: "form"; action: string; method: "POST" | "GET"; fields: Record<string, string> }
+  | { kind: "cashfree"; sessionId: string; mode: "sandbox" | "production" };
+
+type CashfreeSdk = (o: { mode: "sandbox" | "production" }) => { checkout: (o: { paymentSessionId: string; redirectTarget: "_self" }) => Promise<unknown> };
+
+// Cashfree's checkout script, loaded only when a payment starts.
+function openCashfree(start: Extract<Start, { kind: "cashfree" }>) {
+  return new Promise<void>((resolve, reject) => {
+    const run = () => {
+      const Cashfree = (window as unknown as { Cashfree?: CashfreeSdk }).Cashfree;
+      if (!Cashfree) return reject(new Error("Cashfree SDK missing"));
+      Cashfree({ mode: start.mode }).checkout({ paymentSessionId: start.sessionId, redirectTarget: "_self" });
+      resolve();
+    };
+    if ((window as unknown as { Cashfree?: CashfreeSdk }).Cashfree) return run();
+    const script = document.createElement("script");
+    script.src = "https://sdk.cashfree.com/js/v3/cashfree.js";
+    script.onload = run;
+    script.onerror = () => reject(new Error("Could not load Cashfree"));
+    document.head.appendChild(script);
+  });
+}
 
 export function CheckoutForm() {
   const { items, ready, clear } = useCart();
@@ -30,7 +51,7 @@ export function CheckoutForm() {
   if (gateway) {
     return (
       <div className="mt-10 border border-line bg-sheet px-6 py-16 text-center">
-        <p className="text-lg font-semibold">Taking you to ICICI Bank to pay</p>
+        <p className="text-lg font-semibold">Taking you to the secure payment page</p>
         <form ref={gatewayForm} action={gateway.action} method={gateway.method} className="mt-6">
           {Object.entries(gateway.fields).map(([k, v]) => (
             <input key={k} type="hidden" name={k} value={v} />
@@ -81,15 +102,27 @@ export function CheckoutForm() {
         setBusy(false);
         return;
       }
-      clear();
       const start = json.start!;
-      if (start.kind === "redirect") {
+      if (start.kind === "cashfree") {
+        // Keep the cart until Cashfree's page is actually opening, so a failure leaves the form usable.
+        await openCashfree(start).catch(() => {
+          throw new Error("gateway");
+        });
+        clear();
+      } else if (start.kind === "redirect") {
+        clear();
         window.location.assign(start.url);
       } else {
+        clear();
         setGateway(start);
       }
-    } catch {
-      setErrors({ form: "Could not reach the server. Check your connection and try again." });
+    } catch (e) {
+      setErrors({
+        form:
+          e instanceof Error && e.message === "gateway"
+            ? "Could not open the payment page. Check your connection and try again."
+            : "Could not reach the server. Check your connection and try again.",
+      });
       setBusy(false);
     }
   }
@@ -109,7 +142,7 @@ export function CheckoutForm() {
         )}
         <button type="submit" disabled={busy} className="btn btn-solid w-full disabled:opacity-60 md:w-auto md:justify-self-start">
           <LockSimple size={18} />
-          {busy ? "Connecting to the bank" : `Pay ${formatINR(book.pricePaise)}`}
+          {busy ? "Opening secure payment" : `Pay ${formatINR(book.pricePaise)}`}
         </button>
       </form>
 
@@ -118,7 +151,7 @@ export function CheckoutForm() {
           <BookCover className="w-16 shrink-0" />
           <div>
             <p className="font-semibold">{book.title}</p>
-            <p className="text-sm text-ink-2">{book.authorTitle}</p>
+            <p className="text-sm text-ink-2">{book.publisher}</p>
           </div>
         </div>
         <div className="mt-6 flex justify-between border-t border-line pt-4 text-lg font-semibold">

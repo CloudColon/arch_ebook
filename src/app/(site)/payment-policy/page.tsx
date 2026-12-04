@@ -29,8 +29,8 @@ export default function PaymentPolicyPage() {
           body: (
             <>
               <p>
-                Payments are processed securely by ICICI Bank. We do not collect or store card numbers, UPI IDs, bank details or passwords. These
-                go directly to ICICI Bank.
+                Payments are processed securely by Cashfree Payments. We do not collect or store card numbers, UPI IDs, bank details or passwords. These
+                go directly to Cashfree Payments.
               </p>
               <p>Payment processing is subject to the terms of the relevant payment provider.</p>
             </>
@@ -67,7 +67,7 @@ export default function PaymentPolicyPage() {
           h: "Refunds",
           body: (
             <p>
-              Approved refunds go back to the original payment method through ICICI Bank within 5 to 7 working days. When refunds are given is set
+              Approved refunds go back to the original payment method through Cashfree Payments within 5 to 7 working days. When refunds are given is set
               out in our{" "}
               <Link href="/refunds" className={link}>
                 Refund & Cancellation Policy

@@ -13,7 +13,7 @@ export function Hero() {
             <p className="mark">
               <span className="mark-rule" aria-hidden />
               <span>
-                A book by <span className="text-accent">{book.authorTitle}</span>
+                A book by <span className="text-accent">{book.publisher}</span>
               </span>
             </p>
             <h1 className="display mt-7 text-5xl uppercase leading-[0.95] md:text-6xl lg:text-7xl xl:text-8xl">

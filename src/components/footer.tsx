@@ -42,13 +42,10 @@ export function Footer() {
 
         <div className="md:col-span-4 lg:col-span-3 lg:col-start-7">
           <ColumnHead>
-            <h2 className="annot">Address</h2>
+            <h2 className="annot">Contact</h2>
           </ColumnHead>
           <address className="mt-6 not-italic text-sm leading-relaxed text-ink-2">
             <p className="font-semibold text-ink">{business.legalName}</p>
-            {business.addressLines.map((l) => (
-              <p key={l}>{l}</p>
-            ))}
             <p className="mt-3">
               <a href={`mailto:${business.email}`} className="underline-offset-4 hover:text-ink hover:underline">
                 {business.email}
@@ -81,7 +78,7 @@ export function Footer() {
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-[1320px] flex-col gap-2 px-4 py-5 text-xs text-ink-3 md:flex-row md:justify-between md:px-8">
           <p>© 2026 {business.brand}. All rights reserved.</p>
-          <p>Payments processed securely by ICICI Bank.</p>
+          <p>Payments processed securely by Cashfree Payments.</p>
         </div>
       </div>
     </footer>
