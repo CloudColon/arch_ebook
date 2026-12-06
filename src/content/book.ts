@@ -109,7 +109,7 @@ export const business = {
   brand: "KnowledgeBag",
   domain: "knowledgebag.in",
   url: "https://knowledgebag.in",
-  email: "hello@knowledgebag.in", // PLACEHOLDER: confirm mailbox exists
+  email: "info@knowledgebag.in", // GoDaddy Professional Email; also the sender of the download emails
   phone: "+91 98272 36590",
   phoneHref: "+919827236590",
   hours: "Monday to Saturday, 10 am to 6 pm IST",

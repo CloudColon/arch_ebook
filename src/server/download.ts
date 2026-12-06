@@ -2,6 +2,7 @@ import "server-only";
 import crypto from "node:crypto";
 import { book, business, formatINR } from "@/content/book";
 import type { Order } from "./orders";
+import { sendMail, smtpConfigured } from "./smtp";
 
 // The book PDF is sold as a 24-hour signed link: "<orderId>.<expiresAtSeconds>.<hmac>".
 // The file lives in the R2 bucket bound as BOOKS, never in public/, so it can only be fetched through /api/download.
@@ -41,8 +42,8 @@ export function readDownloadToken(token: string): { orderId: string; expired: bo
 
 const fmt = (d: Date) => d.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) + " IST";
 
-// Sends the download link by email through Resend (RESEND_API_KEY, MAIL_FROM).
-// Without a key it only logs the link, which is what local testing uses.
+// Sends the download link from the GoDaddy mailbox (info@knowledgebag.in, see smtp.ts).
+// Without SMTP settings it only logs the link, which is what local testing uses.
 export async function emailDownloadLink(order: Order, origin: string) {
   const url = downloadUrl(order, origin);
   const until = fmt(downloadExpiry(order));
@@ -57,7 +58,7 @@ export async function emailDownloadLink(order: Order, origin: string) {
     `You can also keep reading online: ${origin}/read/1`,
     "",
     `Order ID: ${order.id}`,
-    `Questions? Reply to this email or write to ${business.email}.`,
+    "Questions? Just reply to this email.",
     "",
     business.brand,
   ].join("\n");
@@ -67,31 +68,20 @@ export async function emailDownloadLink(order: Order, origin: string) {
 <p><a href="${url}" style="display:inline-block;background:#1f2a5c;color:#f7f5ef;padding:12px 22px;text-decoration:none;font-weight:600">Download the PDF</a></p>
 <p>The link works until <b>${until}</b>. Save the file to your device before then.</p>
 <p>You can also keep reading online: <a href="${origin}/read/1">${origin}/read/1</a></p>
-<p style="color:#686c7b;font-size:13px">Order ID: ${order.id}<br>Questions? Reply to this email or write to ${business.email}.<br>${business.brand}, a brand of ${business.legalName}</p>
+<p style="color:#686c7b;font-size:13px">Order ID: ${order.id}<br>Questions? Just reply to this email.<br>${business.brand}, a brand of ${business.legalName}</p>
 </div>`;
 
-  const key = process.env.RESEND_API_KEY;
-  if (!key) {
-    console.log(`[download] RESEND_API_KEY not set, email not sent. ${order.email} would get: ${url}`);
+  if (!smtpConfigured()) {
+    console.log(`[download] SMTP not configured, email not sent. ${order.email} would get: ${url}`);
     return false;
   }
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-    body: JSON.stringify({
-      from: process.env.MAIL_FROM ?? `${business.brand} <${business.email}>`,
-      to: [order.email],
-      reply_to: business.email,
-      subject,
-      text,
-      html,
-    }),
-  });
-  if (!res.ok) {
-    console.error("[download] email failed", order.id, res.status, await res.text());
+  try {
+    await sendMail({ fromName: business.brand, to: order.email, subject, text, html });
+    return true;
+  } catch (e) {
+    console.error("[download] email failed", order.id, e instanceof Error ? e.message : e);
     return false;
   }
-  return true;
 }
 
 function esc(s: string) {
