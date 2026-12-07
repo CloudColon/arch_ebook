@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CheckCircle, WarningCircle, Clock } from "@phosphor-icons/react/dist/ssr";
+import { CheckCircle, WarningCircle, Clock, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
 import { book, business, formatINR } from "@/content/book";
 
 // Order outcome screen, shared by the real store (server order) and the static demo (browser order).
@@ -15,6 +15,15 @@ export function OrderView({ order, download }: { order: OrderSummary; download?:
         <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-ink-2">
           {book.title} is yours. It is unlocked in this browser now.
         </p>
+        {download?.emailed && (
+          <p className="mt-6 flex max-w-[60ch] items-start gap-3 border-l-[3px] border-gold bg-cream px-4 py-3 leading-relaxed">
+            <EnvelopeSimple size={22} className="mt-0.5 shrink-0 text-accent" />
+            <span>
+              The PDF download link has been emailed to <b>{order.email}</b>. If you don&rsquo;t see it in a few minutes, check your spam
+              folder.
+            </span>
+          </p>
+        )}
         <div className="mt-10 grid border border-ink bg-sheet sm:grid-cols-3">
           <Cell k="Order ID" v={order.id} mono />
           <Cell k="Paid" v={formatINR(order.amountPaise)} />
@@ -39,7 +48,7 @@ export function OrderView({ order, download }: { order: OrderSummary; download?:
         </div>
         {download && (
           <p className="mt-3 text-sm text-ink-2">
-            {download.emailed ? `The download link has also been sent to ${order.email}. ` : ""}It works until{" "}
+            The download link works until{" "}
             {new Date(download.expires).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" })} IST.
           </p>
         )}
