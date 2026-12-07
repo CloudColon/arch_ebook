@@ -26,11 +26,13 @@ const faqs = [
 export function Colophon() {
   const rows = [
     ["Title", `${book.title}: ${book.subtitle}`],
-    ["Publisher", business.brand],
+    ["Publisher / Organisation", business.brand],
     ["Edition", book.edition],
     ["ISBN", book.isbn],
     ["Language", book.language],
-    ["Typeset in", book.typeset],
+    ["Pages", String(book.pages)],
+    ["Email", business.email],
+    ["Website", business.website],
   ];
 
   return (
@@ -43,10 +45,23 @@ export function Colophon() {
             {rows.map(([k, v], i) => (
               <div key={k} className={`border-b border-r border-line px-5 py-4 ${i === 0 ? "sm:col-span-2" : ""}`}>
                 <dt className="annot">{k}</dt>
-                <dd className="mt-1">{v}</dd>
+                <dd className="mt-1">
+                  {k === "Email" ? (
+                    <a href={`mailto:${v}`} className="underline-offset-4 hover:underline">
+                      {v}
+                    </a>
+                  ) : k === "Website" ? (
+                    <a href={business.url} className="underline-offset-4 hover:underline">
+                      {v}
+                    </a>
+                  ) : (
+                    v
+                  )}
+                </dd>
               </div>
             ))}
           </dl>
+          <p className="mt-4 text-sm text-ink-2">{business.copyright}</p>
         </Reveal>
 
         <Reveal className="md:col-span-5" delay={0.1}>

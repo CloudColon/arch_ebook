@@ -51,11 +51,6 @@ export function Footer() {
                 {business.email}
               </a>
             </p>
-            <p>
-              <a href={`tel:${business.phoneHref}`} className="underline-offset-4 hover:text-ink hover:underline">
-                {business.phone}
-              </a>
-            </p>
             {business.gstin && <p className="annot mt-3">GSTIN {business.gstin}</p>}
           </address>
         </div>
@@ -77,7 +72,7 @@ export function Footer() {
       </div>
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-[1320px] flex-col gap-2 px-4 py-5 text-xs text-ink-3 md:flex-row md:justify-between md:px-8">
-          <p>© 2026 {business.brand}. All rights reserved.</p>
+          <p>{business.copyright}</p>
           <p>Payments processed securely by Cashfree Payments.</p>
         </div>
       </div>

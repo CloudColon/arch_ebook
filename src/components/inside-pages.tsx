@@ -46,7 +46,7 @@ function RunningHead({ right }: { right: string }) {
       style={{ borderColor: RULE }}
     >
       <p className="shrink-0">
-        AI Blueprint <span className="mx-[1cqw] font-normal text-[#9a8f80]">|</span>
+        {book.title} <span className="mx-[1cqw] font-normal text-[#9a8f80]">|</span>
         <span className="font-medium">Edition 2026–27</span>
       </p>
       <p className="truncate font-medium text-[#7a7065]">{right}</p>
@@ -292,7 +292,8 @@ export function ContentsPage() {
             <span className="w-[4.5cqw] shrink-0 font-bold tabular-nums" style={{ color: RUST }}>
               {pad(c.n)}
             </span>
-            {c.title}
+            <span className="min-w-0 flex-1">{c.title}</span>
+            <span className="shrink-0 text-[2.4cqw] tabular-nums text-[#7a7065]">{c.prompts}</span>
           </li>
         ))}
       </ol>

@@ -4,13 +4,13 @@
 
 export const book = {
   id: "thresholds-ebook",
-  title: "AI Blueprint",
+  title: "Architect, Interior",
   subtitle: "100 ready-to-use ChatGPT prompts for design, planning and project delivery",
   pitch:
     "100 ready-to-use ChatGPT prompts that help architects, interior designers, civil engineers, 3D visualisers and students plan, design, document and deliver projects faster.",
   pricePaise: 1000, // TESTING: ₹10 for a live payment test. Put back to 64900 (₹649, inclusive of GST) before launch.
   mrpPaise: 89900, // PLACEHOLDER (struck-through launch price, set to null to hide)
-  pages: 212, // PLACEHOLDER
+  pages: 108,
   readingTime: "About 5 hours", // PLACEHOLDER
   chaptersCount: 10,
   language: "English",
@@ -18,7 +18,6 @@ export const book = {
   edition: "First digital edition, 2026", // PLACEHOLDER
   isbn: "Assigned at launch", // PLACEHOLDER
   publisher: "KnowledgeBag",
-  typeset: "Cormorant Garamond, Newsreader and Archivo",
 } as const;
 
 export type Book = typeof book;
@@ -61,16 +60,16 @@ export const heroStats = [
 ] as const;
 
 export const toc = [
-  { n: 1, title: "Project Brief & Architectural Planning" },
-  { n: 2, title: "Site Analysis & Zoning" },
-  { n: 3, title: "Floor Plan Development" },
-  { n: 4, title: "Interior Design & Space Planning" },
-  { n: 5, title: "Architectural Visualisation & Plan Rendering" },
-  { n: 6, title: "Elevations, Sections & Façade Design" },
-  { n: 7, title: "Materials & Colour Palettes" },
-  { n: 8, title: "Photorealistic Rendering & Image Enhancement" },
-  { n: 9, title: "Technical Documentation & Detailing" },
-  { n: 10, title: "Presentation & Professional Practice" },
+  { n: 1, title: "Project Brief & Architectural Planning", prompts: "001–010" },
+  { n: 2, title: "Site Analysis & Zoning", prompts: "011–020" },
+  { n: 3, title: "Floor Plan Development", prompts: "021–030" },
+  { n: 4, title: "Interior Design & Space Planning", prompts: "031–040" },
+  { n: 5, title: "Architectural Visualisation & Plan Rendering", prompts: "041–050" },
+  { n: 6, title: "Elevations, Sections & Façade Design", prompts: "051–060" },
+  { n: 7, title: "Materials & Color Palettes", prompts: "061–070" },
+  { n: 8, title: "Photorealistic Rendering & Image Enhancement", prompts: "071–080" },
+  { n: 9, title: "Technical Documentation & Detailing", prompts: "081–090" },
+  { n: 10, title: "Presentation, Client Communication & Professional Practice", prompts: "091–100" },
 ] as const;
 
 export const testimonials = [
@@ -103,20 +102,19 @@ export const audience = {
   ],
 };
 
-// Business and legal details shown in the footer, contact page and policies.
+// Business and legal details shown in the footer, contact page and policies. No phone number is shown anywhere on the site.
 export const business = {
   legalName: "Zotohin Private Limited", // the company that operates the KnowledgeBag brand. Its address is kept off the site.
   brand: "KnowledgeBag",
   domain: "knowledgebag.in",
   url: "https://knowledgebag.in",
   email: "help@knowledgebag.in", // GoDaddy Professional Email; also the sender of the download emails
-  phone: "+91 98272 36590",
-  phoneHref: "+919827236590",
   hours: "Monday to Saturday, 10 am to 6 pm IST",
   gstin: "", // PLACEHOLDER: add GSTIN if registered, leave empty to hide
   jurisdiction: "Indore, Madhya Pradesh",
   grievanceOfficer: "" as string, // PLACEHOLDER: name and designation, shown in the terms when set
-  grievancePhone: "+91 98272 36590" as string, // shown in the terms when set
+  website: "www.knowledgebag.in",
+  copyright: "© 2026-27 KnowledgeBag. All rights reserved, subject to the respective rights of third-party owners.",
   policiesUpdated: "24 November 2026",
   termsUpdated: "27 November 2026",
 } as const;

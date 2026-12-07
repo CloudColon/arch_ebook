@@ -26,7 +26,7 @@ export async function GET(req: Request) {
     headers: {
       "content-type": "application/pdf",
       "content-length": String(file.size),
-      "content-disposition": 'attachment; filename="AI-Blueprint.pdf"',
+      "content-disposition": 'attachment; filename="KnowledgeBag-Architect-Interior.pdf"',
       "cache-control": "private, no-store",
     },
   });

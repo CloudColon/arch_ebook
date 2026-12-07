@@ -194,14 +194,6 @@ export default function TermsPage() {
                   </a>
                 </p>
                 {business.grievanceOfficer && <p>Grievance Officer: {business.grievanceOfficer}</p>}
-                {business.grievancePhone && (
-                  <p>
-                    Contact:{" "}
-                    <a href={`tel:${business.grievancePhone.replace(/\s/g, "")}`} className={link}>
-                      {business.grievancePhone}
-                    </a>
-                  </p>
-                )}
               </div>
             </>
           ),

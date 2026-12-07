@@ -56,7 +56,7 @@ const rest: Chapter[] = [
   },
   {
     n: 7,
-    title: "Materials & Colour Palettes",
+    title: "Materials & Color Palettes",
     blocks: [
       p("We design for the photograph and forget the monsoon. Four months a year, a house in western India is mostly a roof and a set of gutters."),
       p("This chapter covers slopes, chajjas, spouts, and the joy of a verandah where you can watch the rain without getting wet."),
@@ -80,7 +80,7 @@ const rest: Chapter[] = [
   },
   {
     n: 10,
-    title: "Presentation & Professional Practice",
+    title: "Presentation, Client Communication & Professional Practice",
     blocks: [
       p("The prompts in this chapter help you present the work: client presentations, design proposals, project emails and the everyday writing of running a practice."),
     ],

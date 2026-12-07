@@ -59,7 +59,10 @@ export function Elevation() {
                     }`}
                   >
                     <span className="font-display text-2xl font-semibold text-gold">{toRoman(c.n)}</span>
-                    <p className={`font-display font-semibold text-accent ${ground ? "text-2xl" : "text-xl"}`}>{c.title}</p>
+                    <div>
+                      <p className={`font-display font-semibold text-accent ${ground ? "text-2xl" : "text-xl"}`}>{c.title}</p>
+                      <p className="annot mt-1">Prompts {c.prompts}</p>
+                    </div>
                     {ground ? (
                       <Link href="#sample" className="btn btn-solid h-10 px-4 text-sm">
                         Read free

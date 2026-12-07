@@ -1,5 +1,6 @@
 import "server-only";
 import crypto from "node:crypto";
+import { book } from "@/content/book";
 import { getOrder } from "../orders";
 import type { PaymentProvider, PaymentResult } from "./types";
 
@@ -92,7 +93,7 @@ export const cashfreeProvider: PaymentProvider = {
           // Cashfree only calls https URLs, so local runs rely on the return URL alone.
           ...(https ? { notify_url: `${origin}/api/payment/cashfree/webhook` } : {}),
         },
-        order_note: "AI Blueprint ebook",
+        order_note: `${book.title} ebook`,
       },
     });
     return { kind: "cashfree", sessionId: cf.payment_session_id, mode };

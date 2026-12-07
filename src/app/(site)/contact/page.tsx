@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EnvelopeSimple, Phone, Buildings, Clock } from "@phosphor-icons/react/dist/ssr";
+import { EnvelopeSimple, Buildings, Clock } from "@phosphor-icons/react/dist/ssr";
 import { business } from "@/content/book";
 
 export const metadata: Metadata = { title: "Contact" };
@@ -8,7 +8,6 @@ export const metadata: Metadata = { title: "Contact" };
 export default function ContactPage() {
   const rows = [
     { icon: EnvelopeSimple, k: "Email", v: business.email, href: `mailto:${business.email}` },
-    { icon: Phone, k: "Phone", v: business.phone, href: `tel:${business.phoneHref}` },
     { icon: Clock, k: "Hours", v: business.hours },
   ];
   return (

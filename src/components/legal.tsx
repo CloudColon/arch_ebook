@@ -57,10 +57,6 @@ export function ContactLine() {
       <a href={`mailto:${business.email}`} className="text-ink underline underline-offset-4">
         {business.email}
       </a>
-      , phone{" "}
-      <a href={`tel:${business.phoneHref}`} className="text-ink underline underline-offset-4">
-        {business.phone}
-      </a>
       .
     </>
   );
