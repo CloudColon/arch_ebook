@@ -22,12 +22,6 @@ export default function TermsPage() {
               <p>{brand} is a digital publishing platform offering e-books, prompt guides and educational resources.</p>
               <dl className="grid gap-1">
                 <div>
-                  <dt className="inline font-semibold text-ink">Legal Operator: </dt>
-                  <dd className="inline">
-                    {brand}, a brand operated by {business.legalName}
-                  </dd>
-                </div>
-                <div>
                   <dt className="inline font-semibold text-ink">Email: </dt>
                   <dd className="inline">
                     <a href={`mailto:${business.email}`} className={link}>

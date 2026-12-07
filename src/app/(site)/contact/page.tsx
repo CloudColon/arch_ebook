@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EnvelopeSimple, Buildings, Clock } from "@phosphor-icons/react/dist/ssr";
+import { EnvelopeSimple, Clock } from "@phosphor-icons/react/dist/ssr";
 import { business } from "@/content/book";
 
 export const metadata: Metadata = { title: "Contact" };
@@ -45,15 +45,6 @@ export default function ContactPage() {
                 </div>
               </div>
             ))}
-            <div className="flex gap-4 p-6">
-              <Buildings size={22} className="mt-0.5 shrink-0" />
-              <div>
-                <dt className="annot">Firm</dt>
-                <dd className="mt-1 leading-relaxed">
-                  <span className="font-semibold">{business.legalName}</span>
-                </dd>
-              </div>
-            </div>
           </dl>
         </div>
       </div>

@@ -53,7 +53,7 @@ export function LegalPage({
 export function ContactLine() {
   return (
     <>
-      {business.legalName}. Email{" "}
+      {business.brand}. Email{" "}
       <a href={`mailto:${business.email}`} className="text-ink underline underline-offset-4">
         {business.email}
       </a>

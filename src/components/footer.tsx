@@ -45,7 +45,7 @@ export function Footer() {
             <h2 className="annot">Contact</h2>
           </ColumnHead>
           <address className="mt-6 not-italic text-sm leading-relaxed text-ink-2">
-            <p className="font-semibold text-ink">{business.legalName}</p>
+            <p className="font-semibold text-ink">{business.brand}</p>
             <p className="mt-3">
               <a href={`mailto:${business.email}`} className="underline-offset-4 hover:text-ink hover:underline">
                 {business.email}

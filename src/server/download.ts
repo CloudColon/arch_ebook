@@ -68,7 +68,7 @@ export async function emailDownloadLink(order: Order, origin: string) {
 <p><a href="${url}" style="display:inline-block;background:#1f2a5c;color:#f7f5ef;padding:12px 22px;text-decoration:none;font-weight:600">Download the PDF</a></p>
 <p>The link works until <b>${until}</b>. Save the file to your device before then.</p>
 <p>You can also keep reading online: <a href="${origin}/read/1">${origin}/read/1</a></p>
-<p style="color:#686c7b;font-size:13px">Order ID: ${order.id}<br>Questions? Just reply to this email.<br>${business.brand}, a brand of ${business.legalName}</p>
+<p style="color:#686c7b;font-size:13px">Order ID: ${order.id}<br>Questions? Just reply to this email.<br>${business.brand}</p>
 </div>`;
 
   if (!smtpConfigured()) {

@@ -19,6 +19,7 @@ export function Hero() {
             <h1 className="display mt-7 text-5xl uppercase leading-[0.95] md:text-6xl lg:text-7xl xl:text-8xl">
               {book.title}
             </h1>
+            <p className="display mt-4 text-3xl italic text-accent md:text-4xl lg:text-5xl">{book.pageSubtitle}</p>
             <div className="mt-8 h-px w-24 bg-gold" aria-hidden />
             <dl className="mt-8 grid max-w-[640px] gap-6 sm:grid-cols-3 sm:gap-0">
               {heroStats.map((s, i) => (

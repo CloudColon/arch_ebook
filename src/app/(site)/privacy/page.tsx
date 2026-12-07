@@ -9,7 +9,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy policy"
-      intro={`This policy explains what personal data ${business.legalName} collects on ${business.domain}, why, and the choices you have. We follow the Digital Personal Data Protection Act, 2023 and the Information Technology Act, 2000.`}
+      intro={`This policy explains what personal data ${business.brand} collects on ${business.domain}, why, and the choices you have. We follow the Digital Personal Data Protection Act, 2023 and the Information Technology Act, 2000.`}
       sections={[
         {
           h: "What we collect",

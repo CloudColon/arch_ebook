@@ -4,7 +4,8 @@
 
 export const book = {
   id: "thresholds-ebook",
-  title: "Architect, Interior",
+  title: "AI Blueprint",
+  pageSubtitle: "Architect, Interior", // shown under the title on the site only, never on the cover
   subtitle: "100 ready-to-use ChatGPT prompts for design, planning and project delivery",
   pitch:
     "100 ready-to-use ChatGPT prompts that help architects, interior designers, civil engineers, 3D visualisers and students plan, design, document and deliver projects faster.",
@@ -102,9 +103,9 @@ export const audience = {
   ],
 };
 
-// Business and legal details shown in the footer, contact page and policies. No phone number is shown anywhere on the site.
+// Business and legal details shown in the footer, contact page and policies. The site names only the KnowledgeBag brand:
+// no company name, no address and no phone number.
 export const business = {
-  legalName: "Zotohin Private Limited", // the company that operates the KnowledgeBag brand. Its address is kept off the site.
   brand: "KnowledgeBag",
   domain: "knowledgebag.in",
   url: "https://knowledgebag.in",
