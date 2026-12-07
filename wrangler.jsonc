@@ -35,7 +35,7 @@
   "vars": {
     "SITE_URL": "https://knowledgebag.in",
     // Download emails go out from this GoDaddy mailbox through smtpout.secureserver.net:465 (src/server/smtp.ts).
-    "SMTP_USER": "info@knowledgebag.in"
+    "SMTP_USER": "help@knowledgebag.in"
   },
   "observability": { "enabled": true }
 }

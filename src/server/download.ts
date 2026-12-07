@@ -42,7 +42,7 @@ export function readDownloadToken(token: string): { orderId: string; expired: bo
 
 const fmt = (d: Date) => d.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) + " IST";
 
-// Sends the download link from the GoDaddy mailbox (info@knowledgebag.in, see smtp.ts).
+// Sends the download link from the GoDaddy mailbox (help@knowledgebag.in, see smtp.ts).
 // Without SMTP settings it only logs the link, which is what local testing uses.
 export async function emailDownloadLink(order: Order, origin: string) {
   const url = downloadUrl(order, origin);
