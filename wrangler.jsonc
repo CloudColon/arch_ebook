@@ -28,8 +28,8 @@
     }
   ],
   // The paid book PDF (key ai-blueprint.pdf), served only through /api/download.
-  // Uncomment once R2 is enabled in the dashboard and `npx wrangler r2 bucket create knowledgebag-books` has run.
-  // "r2_buckets": [{ "binding": "BOOKS", "bucket_name": "knowledgebag-books" }],
+  // Upload or replace it with `npx wrangler r2 object put knowledgebag-books/ai-blueprint.pdf --file <pdf> --remote`.
+  "r2_buckets": [{ "binding": "BOOKS", "bucket_name": "knowledgebag-books" }],
   // Not secrets. ACCESS_SECRET, CASHFREE_CLIENT_ID/SECRET/ENV and SMTP_PASSWORD are Secrets
   // (`npx wrangler secret put NAME`); locally they come from .dev.vars.
   "vars": {

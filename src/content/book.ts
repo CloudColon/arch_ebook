@@ -8,7 +8,7 @@ export const book = {
   subtitle: "100 ready-to-use ChatGPT prompts for design, planning and project delivery",
   pitch:
     "100 ready-to-use ChatGPT prompts that help architects, interior designers, civil engineers, 3D visualisers and students plan, design, document and deliver projects faster.",
-  pricePaise: 64900, // PLACEHOLDER (₹649, inclusive of GST)
+  pricePaise: 1000, // TESTING: ₹10 for a live payment test. Put back to 64900 (₹649, inclusive of GST) before launch.
   mrpPaise: 89900, // PLACEHOLDER (struck-through launch price, set to null to hide)
   pages: 212, // PLACEHOLDER
   readingTime: "About 5 hours", // PLACEHOLDER
