@@ -1,5 +1,5 @@
 import { Check } from "@phosphor-icons/react/dist/ssr";
-import { book, formatINR } from "@/content/book";
+import { book, formatINR, totalPaise } from "@/content/book";
 import { ClosedBook } from "./book-3d";
 import { BuyButton } from "./cart";
 import { SectionMark } from "./section-mark";
@@ -48,9 +48,10 @@ export function Pricing() {
                 <p className="annot">Ebook</p>
                 <p className="mt-3 flex items-baseline gap-3">
                   <span className="display text-6xl">{formatINR(book.pricePaise)}</span>
-                  {book.mrpPaise && <s className="text-ink-3">{formatINR(book.mrpPaise)}</s>}
                 </p>
-                <p className="mt-2 text-sm text-ink-2">Inclusive of GST. Delivered instantly online.</p>
+                <p className="mt-2 text-sm text-ink-2">
+                  + {book.gstPercent}% GST. You pay {formatINR(totalPaise)} in total. The PDF link is emailed right after payment.
+                </p>
               </div>
               <div className="flex flex-col justify-end gap-3 p-8">
                 <BuyButton className="w-full" withPrice={false} />

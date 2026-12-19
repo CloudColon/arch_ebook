@@ -7,9 +7,10 @@ import { X } from "@phosphor-icons/react";
 import { useCart } from "./cart";
 import { BookCover } from "./book-cover";
 import { book, formatINR } from "@/content/book";
+import { PriceBreakdown } from "./price-breakdown";
 
 export function CartDrawer() {
-  const { open, setOpen, items, remove, totalPaise } = useCart();
+  const { open, setOpen, items, remove } = useCart();
   const reduce = useReducedMotion();
   const has = items.includes(book.id);
 
@@ -65,11 +66,7 @@ export function CartDrawer() {
                   </div>
                 </div>
                 <div className="mt-auto border-t border-line p-6">
-                  <div className="flex items-baseline justify-between">
-                    <span className="text-ink-2">Total</span>
-                    <span className="text-xl font-semibold">{formatINR(totalPaise)}</span>
-                  </div>
-                  <p className="annot mt-1">Inclusive of GST. Instant access after payment.</p>
+                  <PriceBreakdown note="Instant access after payment." />
                   <Link href="/checkout" onClick={() => setOpen(false)} className="btn btn-solid mt-5 w-full">
                     Checkout
                   </Link>

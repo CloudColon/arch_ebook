@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, use, useCallback, useEffect, useMemo, useState } from "react";
-import { book } from "@/content/book";
+import { book, priceLabel, totalPaise } from "@/content/book";
 
 // One product today, so the cart is a set of book ids kept in localStorage.
 // The server re-prices every order; nothing here is trusted at checkout.
@@ -53,7 +53,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       },
       remove: (id = book.id) => persist(items.filter((x) => x !== id)),
       clear: () => persist([]),
-      totalPaise: items.includes(book.id) ? book.pricePaise : 0,
+      totalPaise: items.includes(book.id) ? totalPaise : 0,
     }),
     [items, ready, open, persist],
   );
@@ -72,7 +72,7 @@ export function BuyButton({ className = "", label = "Buy the ebook", withPrice =
   return (
     <button type="button" onClick={() => add()} className={`btn btn-solid ${className}`}>
       {label}
-      {withPrice && <span className="font-normal opacity-80">₹{book.pricePaise / 100}</span>}
+      {withPrice && <span className="font-normal opacity-80">{priceLabel}</span>}
     </button>
   );
 }

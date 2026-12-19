@@ -6,7 +6,8 @@ import { useRouter } from "next/navigation";
 import { LockSimple } from "@phosphor-icons/react";
 import { useCart } from "@/components/cart";
 import { BookCover } from "@/components/book-cover";
-import { book, formatINR } from "@/content/book";
+import { book, formatINR, totalPaise } from "@/content/book";
+import { PriceBreakdown } from "@/components/price-breakdown";
 import { DEMO, createDemoOrder } from "@/lib/demo";
 import { cleanBuyer } from "@/lib/validate";
 
@@ -142,7 +143,7 @@ export function CheckoutForm() {
         )}
         <button type="submit" disabled={busy} className="btn btn-solid w-full disabled:opacity-60 md:w-auto md:justify-self-start">
           <LockSimple size={18} />
-          {busy ? "Opening secure payment" : `Pay ${formatINR(book.pricePaise)}`}
+          {busy ? "Opening secure payment" : `Pay ${formatINR(totalPaise)}`}
         </button>
       </form>
 
@@ -154,11 +155,9 @@ export function CheckoutForm() {
             <p className="text-sm text-ink-2">{book.publisher}</p>
           </div>
         </div>
-        <div className="mt-6 flex justify-between border-t border-line pt-4 text-lg font-semibold">
-          <span>Total</span>
-          <span>{formatINR(book.pricePaise)}</span>
+        <div className="mt-6 border-t border-line pt-4">
+          <PriceBreakdown note="Instant access. The PDF link is emailed after payment." />
         </div>
-        <p className="annot mt-1">Inclusive of GST. Instant access.</p>
       </aside>
 
     </div>

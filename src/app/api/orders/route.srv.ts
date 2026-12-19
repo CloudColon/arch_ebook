@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { book, business } from "@/content/book";
+import { book, business, totalPaise } from "@/content/book";
 import { createOrder } from "@/server/orders";
 import { paymentProvider } from "@/server/payments";
 import { siteOrigin } from "@/server/site";
@@ -14,7 +14,7 @@ export async function POST(req: Request) {
   // Price always comes from the server, never from the cart in the browser.
   const order = await createOrder({
     bookId: book.id,
-    amountPaise: book.pricePaise,
+    amountPaise: totalPaise,
     name,
     email,
     phone,

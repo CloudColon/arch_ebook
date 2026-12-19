@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCart } from "@/components/cart";
 import { BookCover } from "@/components/book-cover";
-import { book, formatINR } from "@/content/book";
+import { book, formatINR, priceLabel } from "@/content/book";
+import { PriceBreakdown } from "@/components/price-breakdown";
 
 export function CartView() {
-  const { items, ready, remove, add, totalPaise } = useCart();
+  const { items, ready, remove, add } = useCart();
   const payment = useSearchParams().get("payment");
 
   if (!ready) return <div className="mt-10 h-48 animate-pulse bg-cream" />;
@@ -37,15 +38,7 @@ export function CartView() {
             </div>
           </div>
           <div className="border border-ink bg-sheet p-6">
-            <div className="flex justify-between text-ink-2">
-              <span>Subtotal</span>
-              <span>{formatINR(totalPaise)}</span>
-            </div>
-            <div className="mt-3 flex justify-between border-t border-line pt-3 text-lg font-semibold">
-              <span>Total</span>
-              <span>{formatINR(totalPaise)}</span>
-            </div>
-            <p className="annot mt-1">Inclusive of GST</p>
+            <PriceBreakdown />
             <Link href="/checkout" className="btn btn-solid mt-6 w-full">
               Checkout
             </Link>
@@ -56,7 +49,7 @@ export function CartView() {
           <p className="text-lg font-semibold">Your cart is empty</p>
           <p className="mt-1 text-ink-2">The book is waiting on the shelf.</p>
           <button type="button" onClick={() => add()} className="btn btn-solid mt-6">
-            Buy the ebook <span className="font-normal opacity-80">₹{book.pricePaise / 100}</span>
+            Buy the ebook <span className="font-normal opacity-80">{priceLabel}</span>
           </button>
         </div>
       )}

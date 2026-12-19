@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LockSimple } from "@phosphor-icons/react/dist/ssr";
-import { book } from "@/content/book";
+import { book, priceLabel } from "@/content/book";
 import { Wordmark } from "@/components/nav";
 
 // Shown to visitors who have not bought the book.
@@ -20,7 +20,7 @@ export function Locked() {
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/#pricing" className="btn btn-solid">
-            Buy the ebook <span className="font-normal opacity-80">₹{book.pricePaise / 100}</span>
+            Buy the ebook <span className="font-normal opacity-80">{priceLabel}</span>
           </Link>
           <Link href="/restore" className="btn btn-line">
             Restore access
