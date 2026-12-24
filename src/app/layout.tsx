@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Cormorant_Garamond, Newsreader, IBM_Plex_Mono } from "next/font/google";
 import { CartProvider } from "@/components/cart";
+import { OfferProvider } from "@/components/offer";
 import { book, business } from "@/content/book";
 import "./globals.css";
 
@@ -25,7 +26,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${archivo.variable} ${newsreader.variable} ${cormorant.variable} ${plexMono.variable} antialiased`}>
       <body className="min-h-[100dvh]">
-        <CartProvider>{children}</CartProvider>
+        <OfferProvider>
+          <CartProvider>{children}</CartProvider>
+        </OfferProvider>
       </body>
     </html>
   );

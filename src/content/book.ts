@@ -9,9 +9,10 @@ export const book = {
   subtitle: "100 ready-to-use ChatGPT prompts for design, planning and project delivery",
   pitch:
     "100 ready-to-use ChatGPT prompts that help architects, interior designers, civil engineers, 3D visualisers and students plan, design, document and deliver projects faster.",
-  pricePaise: 59900, // ₹599 including GST: the amount every order charges
-  gstPercent: 5,
-  mrpPaise: 120000, // ₹1,200, struck through beside the offer price
+  gstPercent: 5, // every price includes GST
+  mrpPaise: 120000, // ₹1,200: the regular price, struck through beside the offer price while the offer runs
+  offerPricePaise: 59900, // ₹599: the launch price for the first offerSeats paid orders
+  offerSeats: 100,
   offer: "Special offer for the first 100 buyers",
   pages: 141, // the PDF buyers download (R2 key ai-blueprint.pdf)
   readingTime: "About 5 hours", // PLACEHOLDER
@@ -25,11 +26,25 @@ export const book = {
 
 export type Book = typeof book;
 
-// The price includes GST. Every charge uses totalPaise; the tax inside it is shown on cart and checkout:
-// ₹599 = ₹570.48 + 5% GST (₹28.52).
-export const totalPaise = book.pricePaise;
-export const gstPaise = totalPaise - Math.round((totalPaise * 100) / (100 + book.gstPercent));
-export const priceLabel = formatINR(totalPaise);
+// The launch offer: ₹599 until offerSeats orders have been paid at that price, then ₹1,200. The server counts the
+// paid orders (src/server/offer.ts) and prices every new order; pages read the count from /api/offer.
+export type Offer = {
+  active: boolean;
+  pricePaise: number; // what a new order is charged now
+  seats: number;
+  left: number | null; // null until the count has loaded in the browser
+};
+
+export function offerFor(sold: number | null): Offer {
+  const left = sold === null ? null : Math.max(0, book.offerSeats - sold);
+  const active = left === null || left > 0;
+  return { active, pricePaise: active ? book.offerPricePaise : book.mrpPaise, seats: book.offerSeats, left };
+}
+
+// The price includes GST, so the tax is worked back out of it: ₹599 = ₹570.48 + 5% GST (₹28.52).
+export function gstIn(paise: number) {
+  return paise - Math.round((paise * 100) / (100 + book.gstPercent));
+}
 
 // The free gift that comes with every copy (R2 key photo-editing-prompts.pdf, served by /api/download?f=bonus).
 export const bonus = {

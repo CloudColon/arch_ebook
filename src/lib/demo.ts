@@ -1,7 +1,7 @@
 // Static demo (GitHub Pages) only: orders and reading access are kept in this browser's localStorage.
 // Nothing here is used by the real store, which keeps orders on the server and checks a signed cookie.
 
-import { totalPaise } from "@/content/book";
+import { book } from "@/content/book";
 
 export const DEMO = process.env.NEXT_PUBLIC_DEMO === "1";
 
@@ -33,7 +33,7 @@ function save(orders: DemoOrder[]) {
 
 export function createDemoOrder(buyer: { name: string; email: string; phone: string }) {
   const id = "KB-" + Math.random().toString(36).slice(2, 10).toUpperCase();
-  save([...all(), { ...buyer, id, amountPaise: totalPaise, status: "pending", createdAt: new Date().toISOString() }]);
+  save([...all(), { ...buyer, id, amountPaise: book.offerPricePaise, status: "pending", createdAt: new Date().toISOString() }]);
   return id;
 }
 

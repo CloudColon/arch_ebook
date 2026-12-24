@@ -16,6 +16,7 @@ export default function PrivacyPage() {
           body: (
             <>
               <p>When you buy: your name, email address and mobile number, the order amount, and the payment reference returned by the bank.</p>
+              <p>When you download: the time each PDF is downloaded with your link, kept with your order to help with support.</p>
               <p>When you read: a secure cookie that keeps the book unlocked, and your reading preferences and position, stored in your own browser.</p>
               <p>We do not collect or store card numbers, UPI IDs, bank details or passwords. These go directly to our payment gateway, Cashfree Payments.</p>
             </>

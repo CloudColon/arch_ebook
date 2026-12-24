@@ -1,7 +1,8 @@
 import { Check, Gift } from "@phosphor-icons/react/dist/ssr";
-import { bonus, book, formatINR, totalPaise } from "@/content/book";
+import { bonus, book, formatINR } from "@/content/book";
 import { ClosedBook } from "./book-3d";
 import { BuyButton } from "./cart";
+import { OfferOnly, Price, SeatsLeft, WasPrice } from "./offer";
 import { SectionMark } from "./section-mark";
 import { Reveal } from "./motion";
 
@@ -24,8 +25,10 @@ export function Pricing() {
           <SectionMark n="VI">Pricing</SectionMark>
           <h2 className="display mt-5 text-5xl leading-[1.04] md:text-6xl">One edition, one price</h2>
           <p className="mt-4 max-w-[56ch] leading-relaxed text-ink-2">
-            {book.offer}: {formatINR(totalPaise)} instead of {formatINR(book.mrpPaise)}, with a bonus gift. Pay once and read it for as long as
-            you like.
+            <OfferOnly otherwise="One price, with a bonus gift.">
+              {book.offer}: {formatINR(book.offerPricePaise)} instead of {formatINR(book.mrpPaise)}, with a bonus gift.
+            </OfferOnly>{" "}
+            Pay once and read it for as long as you like.
           </p>
         </Reveal>
 
@@ -49,11 +52,16 @@ export function Pricing() {
 
             <div className="grid md:col-span-2 md:grid-cols-2 lg:col-span-3 lg:grid-cols-1">
               <div className="border-b border-accent p-8 md:border-b-0 md:border-r lg:border-b lg:border-r-0">
-                <p className="annot text-accent">{book.offer}</p>
+                <OfferOnly otherwise={<p className="annot">One price</p>}>
+                  <p className="annot text-accent">{book.offer}</p>
+                </OfferOnly>
                 <p className="mt-3 flex items-baseline gap-3">
-                  <span className="display text-6xl">{formatINR(totalPaise)}</span>
-                  <s className="text-lg text-ink-3">{formatINR(book.mrpPaise)}</s>
+                  <span className="display text-6xl">
+                    <Price />
+                  </span>
+                  <WasPrice className="text-lg text-ink-3" />
                 </p>
+                <SeatsLeft className="mt-2 inline-block border border-gold px-2 py-0.5 font-mono text-xs text-accent" />
                 <p className="mt-2 text-sm text-ink-2">Inclusive of {book.gstPercent}% GST. The PDF links are emailed right after payment.</p>
                 <p className="mt-5 flex items-start gap-3 border-t border-line pt-4 text-sm">
                   <Gift size={22} className="shrink-0 text-gold" weight="duotone" />

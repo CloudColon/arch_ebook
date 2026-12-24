@@ -1,7 +1,8 @@
 "use client";
 
 import { createContext, use, useCallback, useEffect, useMemo, useState } from "react";
-import { book, priceLabel, totalPaise } from "@/content/book";
+import { book } from "@/content/book";
+import { Price, useOffer } from "./offer";
 
 // One product today, so the cart is a set of book ids kept in localStorage.
 // The server re-prices every order; nothing here is trusted at checkout.
@@ -24,6 +25,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<string[]>([]);
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
+  const { pricePaise } = useOffer();
 
   useEffect(() => {
     try {
@@ -53,9 +55,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       },
       remove: (id = book.id) => persist(items.filter((x) => x !== id)),
       clear: () => persist([]),
-      totalPaise: items.includes(book.id) ? totalPaise : 0,
+      totalPaise: items.includes(book.id) ? pricePaise : 0,
     }),
-    [items, ready, open, persist],
+    [items, ready, open, persist, pricePaise],
   );
 
   return <CartContext value={value}>{children}</CartContext>;
@@ -72,7 +74,11 @@ export function BuyButton({ className = "", label = "Buy the ebook", withPrice =
   return (
     <button type="button" onClick={() => add()} className={`btn btn-solid ${className}`}>
       {label}
-      {withPrice && <span className="font-normal opacity-80">{priceLabel}</span>}
+      {withPrice && (
+        <span className="font-normal opacity-80">
+          <Price />
+        </span>
+      )}
     </button>
   );
 }

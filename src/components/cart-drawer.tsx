@@ -6,7 +6,8 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { X } from "@phosphor-icons/react";
 import { useCart } from "./cart";
 import { BookCover } from "./book-cover";
-import { book, formatINR } from "@/content/book";
+import { book } from "@/content/book";
+import { Price } from "./offer";
 import { PriceBreakdown } from "./price-breakdown";
 
 export function CartDrawer() {
@@ -61,7 +62,9 @@ export function CartDrawer() {
                       <button type="button" onClick={() => remove()} className="text-sm text-ink-2 underline underline-offset-4 hover:text-ink">
                         Remove
                       </button>
-                      <span className="font-semibold">{formatINR(book.pricePaise)}</span>
+                      <span className="font-semibold">
+                        <Price />
+                      </span>
                     </div>
                   </div>
                 </div>

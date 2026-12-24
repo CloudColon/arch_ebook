@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { book, priceLabel, toc } from "@/content/book";
+import { book, toc } from "@/content/book";
+import { Price } from "./offer";
 import { useCart } from "./cart";
 import ch1Img from "@/assets/open-ch1.jpg";
 import ch2Img from "@/assets/open-ch2.jpg";
@@ -328,7 +329,7 @@ export function BuyPage({ onRead }: { onRead: () => void }) {
             className="flex h-[10cqw] items-center justify-center text-[3.4cqw] font-semibold text-white hover:brightness-110"
             style={{ backgroundColor: RUST }}
           >
-            Buy the ebook {priceLabel}
+            Buy the ebook <Price />
           </button>
           <Link
             href="/#sample"

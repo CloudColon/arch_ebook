@@ -23,9 +23,10 @@ export type Order = {
   termsAcceptedAt?: string; // when the buyer ticked the checkout checkbox
   downloadEmailedAt?: string; // when the 24-hour PDF link was emailed
   termsVersion?: string; // the terms' "last updated" date they agreed to
+  downloads?: { file: "book" | "bonus"; at: string }[]; // one entry per PDF served through /api/download
 };
 
-async function db() {
+export async function db() {
   return (await getCloudflareContext({ async: true })).env.DB;
 }
 
@@ -55,4 +56,21 @@ export async function updateOrder(id: string, patch: Partial<Order>) {
     .bind(JSON.stringify(patch), id)
     .first<{ data: string }>();
   return row ? (JSON.parse(row.data) as Order) : undefined;
+}
+
+// Appends in one statement, so the book and the bonus fetched together cannot overwrite each other's entry
+// (json_patch, used by updateOrder, replaces arrays whole). json_insert creates the array on the first download.
+export async function recordDownload(id: string, file: "book" | "bonus") {
+  await (await db())
+    .prepare("UPDATE orders SET data = json_insert(data, '$.downloads[#]', json(?)) WHERE id = ?")
+    .bind(JSON.stringify({ file, at: new Date().toISOString() }), id)
+    .run();
+}
+
+export async function listOrders(limit = 1000) {
+  const { results } = await (await db())
+    .prepare("SELECT data FROM orders ORDER BY created_at DESC LIMIT ?")
+    .bind(limit)
+    .all<{ data: string }>();
+  return results.map((r) => JSON.parse(r.data) as Order);
 }

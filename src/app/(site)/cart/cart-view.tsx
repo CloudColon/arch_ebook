@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCart } from "@/components/cart";
 import { BookCover } from "@/components/book-cover";
-import { book, formatINR, priceLabel } from "@/content/book";
+import { book } from "@/content/book";
+import { Price } from "@/components/offer";
 import { PriceBreakdown } from "@/components/price-breakdown";
 
 export function CartView() {
@@ -33,7 +34,9 @@ export function CartView() {
                 <button type="button" onClick={() => remove()} className="text-sm text-ink-2 underline underline-offset-4 hover:text-ink">
                   Remove
                 </button>
-                <span className="font-semibold">{formatINR(book.pricePaise)}</span>
+                <span className="font-semibold">
+                  <Price />
+                </span>
               </div>
             </div>
           </div>
@@ -49,7 +52,9 @@ export function CartView() {
           <p className="text-lg font-semibold">Your cart is empty</p>
           <p className="mt-1 text-ink-2">The book is waiting on the shelf.</p>
           <button type="button" onClick={() => add()} className="btn btn-solid mt-6">
-            Buy the ebook <span className="font-normal opacity-80">{priceLabel}</span>
+            Buy the ebook <span className="font-normal opacity-80">
+              <Price />
+            </span>
           </button>
         </div>
       )}

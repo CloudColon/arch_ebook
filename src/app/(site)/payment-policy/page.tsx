@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage, ContactLine } from "@/components/legal";
-import { book, business, formatINR, totalPaise } from "@/content/book";
+import { book, business, formatINR } from "@/content/book";
 
 export const metadata: Metadata = { title: "Payment policy" };
 
@@ -19,7 +19,7 @@ export default function PaymentPolicyPage() {
           h: "Prices",
           body: (
             <p>
-              Prices are shown in Indian rupees. The ebook is priced at {formatINR(totalPaise)}, inclusive of {book.gstPercent}% GST. The total on the
+              Prices are shown in Indian rupees. The ebook is priced at {formatINR(book.mrpPaise)}, inclusive of {book.gstPercent}% GST. During the launch offer, the first {book.offerSeats} buyers pay {formatINR(book.offerPricePaise)}. The total on the
               checkout page is the amount you pay.
             </p>
           ),

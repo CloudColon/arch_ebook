@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
-import { getOrder } from "@/server/orders";
+import { getOrder, recordDownload } from "@/server/orders";
 import { DOWNLOAD_FILES, readDownloadToken, type DownloadFile } from "@/server/download";
 
 // GET /api/download?t=<token>[&f=bonus]: the book PDF, or the bonus gift, for a paid order while its 24-hour link is valid.
@@ -26,6 +26,8 @@ export async function GET(req: Request) {
     console.error(`[download] ${target.key} missing (BOOKS bucket ${bucket ? "bound" : "not bound"})`);
     return new NextResponse("The download is not available right now. Please try again later.", { status: 503 });
   }
+  // Shown on /admin. A failed write is logged and never blocks a paid download.
+  await recordDownload(order.id, which).catch((e) => console.error("[download] could not record", e));
   return new NextResponse(file.body, {
     headers: {
       "content-type": "application/pdf",

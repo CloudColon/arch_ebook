@@ -6,7 +6,8 @@ import { useRouter } from "next/navigation";
 import { LockSimple } from "@phosphor-icons/react";
 import { useCart } from "@/components/cart";
 import { BookCover } from "@/components/book-cover";
-import { book, formatINR, totalPaise } from "@/content/book";
+import { book, formatINR } from "@/content/book";
+import { useOffer } from "@/components/offer";
 import { PriceBreakdown } from "@/components/price-breakdown";
 import { DEMO, createDemoOrder } from "@/lib/demo";
 import { cleanBuyer } from "@/lib/validate";
@@ -38,6 +39,7 @@ function openCashfree(start: Extract<Start, { kind: "cashfree" }>) {
 
 export function CheckoutForm() {
   const { items, ready, clear } = useCart();
+  const { pricePaise } = useOffer();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [gateway, setGateway] = useState<Extract<Start, { kind: "form" }> | null>(null);
@@ -143,7 +145,7 @@ export function CheckoutForm() {
         )}
         <button type="submit" disabled={busy} className="btn btn-solid w-full disabled:opacity-60 md:w-auto md:justify-self-start">
           <LockSimple size={18} />
-          {busy ? "Opening secure payment" : `Pay ${formatINR(totalPaise)}`}
+          {busy ? "Opening secure payment" : `Pay ${formatINR(pricePaise)}`}
         </button>
       </form>
 

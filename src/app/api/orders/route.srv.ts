@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import { book, business, totalPaise } from "@/content/book";
+import { book, business } from "@/content/book";
 import { createOrder } from "@/server/orders";
+import { offerState } from "@/server/offer";
 import { paymentProvider } from "@/server/payments";
 import { siteOrigin } from "@/server/site";
 import { cleanBuyer } from "@/lib/validate";
@@ -11,10 +12,11 @@ export async function POST(req: Request) {
   if (Object.keys(errors).length) return NextResponse.json({ errors }, { status: 400 });
 
   const provider = paymentProvider();
-  // Price always comes from the server, never from the cart in the browser.
+  // Price always comes from the server, never from the cart in the browser: ₹599 while offer seats are left.
+  const { pricePaise } = await offerState({ fresh: true });
   const order = await createOrder({
     bookId: book.id,
-    amountPaise: totalPaise,
+    amountPaise: pricePaise,
     name,
     email,
     phone,
