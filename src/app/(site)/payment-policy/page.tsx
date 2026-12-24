@@ -19,8 +19,8 @@ export default function PaymentPolicyPage() {
           h: "Prices",
           body: (
             <p>
-              Prices are shown in Indian rupees. The ebook is priced at {formatINR(book.pricePaise)} plus {book.gstPercent}% GST, which is added at
-              checkout. The total on the checkout page, {formatINR(totalPaise)}, is the amount you pay.
+              Prices are shown in Indian rupees. The ebook is priced at {formatINR(totalPaise)}, inclusive of {book.gstPercent}% GST. The total on the
+              checkout page is the amount you pay.
             </p>
           ),
         },

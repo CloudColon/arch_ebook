@@ -1,5 +1,5 @@
-import { Check } from "@phosphor-icons/react/dist/ssr";
-import { book, formatINR, totalPaise } from "@/content/book";
+import { Check, Gift } from "@phosphor-icons/react/dist/ssr";
+import { bonus, book, formatINR, totalPaise } from "@/content/book";
 import { ClosedBook } from "./book-3d";
 import { BuyButton } from "./cart";
 import { SectionMark } from "./section-mark";
@@ -9,6 +9,7 @@ const included = [
   `All ${book.chaptersCount} chapters, ${book.pages} pages`,
   "Read in the browser on phone, tablet or laptop",
   "A PDF copy by email, the link open for 24 hours",
+  `Bonus gift: ${bonus.title} (${bonus.pages} pages, PDF)`,
   "Your reading place is remembered",
   "Corrections to this edition at no extra cost",
   "Access restored any time with your order ID",
@@ -22,7 +23,10 @@ export function Pricing() {
         <Reveal>
           <SectionMark n="VI">Pricing</SectionMark>
           <h2 className="display mt-5 text-5xl leading-[1.04] md:text-6xl">One edition, one price</h2>
-          <p className="mt-4 max-w-[52ch] leading-relaxed text-ink-2">Pay once and read it for as long as you like.</p>
+          <p className="mt-4 max-w-[56ch] leading-relaxed text-ink-2">
+            {book.offer}: {formatINR(totalPaise)} instead of {formatINR(book.mrpPaise)}, with a bonus gift. Pay once and read it for as long as
+            you like.
+          </p>
         </Reveal>
 
         <Reveal delay={0.1} className="mt-12">
@@ -45,12 +49,18 @@ export function Pricing() {
 
             <div className="grid md:col-span-2 md:grid-cols-2 lg:col-span-3 lg:grid-cols-1">
               <div className="border-b border-accent p-8 md:border-b-0 md:border-r lg:border-b lg:border-r-0">
-                <p className="annot">Ebook</p>
+                <p className="annot text-accent">{book.offer}</p>
                 <p className="mt-3 flex items-baseline gap-3">
-                  <span className="display text-6xl">{formatINR(book.pricePaise)}</span>
+                  <span className="display text-6xl">{formatINR(totalPaise)}</span>
+                  <s className="text-lg text-ink-3">{formatINR(book.mrpPaise)}</s>
                 </p>
-                <p className="mt-2 text-sm text-ink-2">
-                  + {book.gstPercent}% GST. You pay {formatINR(totalPaise)} in total. The PDF link is emailed right after payment.
+                <p className="mt-2 text-sm text-ink-2">Inclusive of {book.gstPercent}% GST. The PDF links are emailed right after payment.</p>
+                <p className="mt-5 flex items-start gap-3 border-t border-line pt-4 text-sm">
+                  <Gift size={22} className="shrink-0 text-gold" weight="duotone" />
+                  <span>
+                    <b className="font-semibold text-accent">Free bonus gift</b>
+                    <span className="block text-ink-2">{bonus.title}</span>
+                  </span>
                 </p>
               </div>
               <div className="flex flex-col justify-end gap-3 p-8">

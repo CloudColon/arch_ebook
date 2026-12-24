@@ -156,7 +156,7 @@ export function CheckoutForm() {
           </div>
         </div>
         <div className="mt-6 border-t border-line pt-4">
-          <PriceBreakdown note="Instant access. The PDF link is emailed after payment." />
+          <PriceBreakdown note="Instant access. The PDF links are emailed after payment." />
         </div>
       </aside>
 

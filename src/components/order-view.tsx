@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { CheckCircle, WarningCircle, Clock, EnvelopeSimple } from "@phosphor-icons/react/dist/ssr";
-import { book, business, formatINR } from "@/content/book";
+import { CheckCircle, WarningCircle, Clock, EnvelopeSimple, Gift } from "@phosphor-icons/react/dist/ssr";
+import { bonus, book, business, formatINR } from "@/content/book";
 
 // Order outcome screen, shared by the real store (server order) and the static demo (browser order).
 export type OrderSummary = { id: string; name: string; email: string; amountPaise: number; status: "pending" | "paid" | "failed" };
 
 // Only the real store passes a download (the static demo has no PDF to sell).
-export function OrderView({ order, download }: { order: OrderSummary; download?: { url: string; expires: string; emailed: boolean } }) {
+export function OrderView({ order, download }: { order: OrderSummary; download?: { url: string; bonusUrl: string; expires: string; emailed: boolean } }) {
   if (order.status === "paid") {
     return (
       <div>
@@ -19,7 +19,7 @@ export function OrderView({ order, download }: { order: OrderSummary; download?:
           <p className="mt-6 flex max-w-[60ch] items-start gap-3 border-l-[3px] border-gold bg-cream px-4 py-3 leading-relaxed">
             <EnvelopeSimple size={22} className="mt-0.5 shrink-0 text-accent" />
             <span>
-              The PDF download link has been emailed to <b>{order.email}</b>. If you don&rsquo;t see it in a few minutes, check your spam
+              The PDF download links have been emailed to <b>{order.email}</b>. If you don&rsquo;t see it in a few minutes, check your spam
               folder.
             </span>
           </p>
@@ -41,14 +41,20 @@ export function OrderView({ order, download }: { order: OrderSummary; download?:
             Start reading
           </Link>
           {download && (
-            <a href={download.url} className="btn btn-line">
-              Download PDF
-            </a>
+            <>
+              <a href={download.url} className="btn btn-line">
+                Download PDF
+              </a>
+              <a href={download.bonusUrl} className="btn btn-line">
+                <Gift size={18} className="text-gold" weight="duotone" />
+                Download bonus gift
+              </a>
+            </>
           )}
         </div>
         {download && (
           <p className="mt-3 text-sm text-ink-2">
-            The download link works until{" "}
+            Your bonus gift is the {bonus.title}. The download links work until{" "}
             {new Date(download.expires).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" })} IST.
           </p>
         )}

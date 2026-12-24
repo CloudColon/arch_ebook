@@ -1,11 +1,15 @@
 import { NextResponse } from "next/server";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getOrder } from "@/server/orders";
-import { BOOK_PDF_KEY, readDownloadToken } from "@/server/download";
+import { DOWNLOAD_FILES, readDownloadToken, type DownloadFile } from "@/server/download";
 
-// GET /api/download?t=<token>: the book PDF for a paid order, while its 24-hour link is valid.
+// GET /api/download?t=<token>[&f=bonus]: the book PDF, or the bonus gift, for a paid order while its 24-hour link is valid.
 export async function GET(req: Request) {
-  const token = readDownloadToken(new URL(req.url).searchParams.get("t") ?? "");
+  const params = new URL(req.url).searchParams;
+  const which = (params.get("f") ?? "book") as DownloadFile;
+  if (!Object.hasOwn(DOWNLOAD_FILES, which)) return new NextResponse("Not found", { status: 404 });
+  const target = DOWNLOAD_FILES[which];
+  const token = readDownloadToken(params.get("t") ?? "");
   if (!token) return new NextResponse("This download link is not valid.", { status: 403 });
   if (token.expired) {
     return new NextResponse("This download link has expired. Links work for 24 hours after payment. Write to us with your order ID for a new one.", {
@@ -17,16 +21,16 @@ export async function GET(req: Request) {
 
   // BOOKS is unbound until R2 is enabled on the account (see wrangler.jsonc).
   const bucket = (await getCloudflareContext({ async: true })).env.BOOKS as R2Bucket | undefined;
-  const file = await bucket?.get(BOOK_PDF_KEY);
+  const file = await bucket?.get(target.key);
   if (!file) {
-    console.error(`[download] ${BOOK_PDF_KEY} missing (BOOKS bucket ${bucket ? "bound" : "not bound"})`);
+    console.error(`[download] ${target.key} missing (BOOKS bucket ${bucket ? "bound" : "not bound"})`);
     return new NextResponse("The download is not available right now. Please try again later.", { status: 503 });
   }
   return new NextResponse(file.body, {
     headers: {
       "content-type": "application/pdf",
       "content-length": String(file.size),
-      "content-disposition": 'attachment; filename="AI-Blueprint.pdf"',
+      "content-disposition": `attachment; filename="${target.name}"`,
       "cache-control": "private, no-store",
     },
   });

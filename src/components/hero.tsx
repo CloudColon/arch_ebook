@@ -1,5 +1,6 @@
 import { book, heroStats } from "@/content/book";
 import { BuyButton } from "./cart";
+import { OfferLine } from "./offer-line";
 import { Reveal } from "./motion";
 import { HeroBook } from "./hero-book";
 
@@ -38,6 +39,7 @@ export function Hero() {
                 Look inside
               </a>
             </div>
+            <OfferLine className="mt-6" />
           </Reveal>
         </div>
 

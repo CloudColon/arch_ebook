@@ -9,9 +9,11 @@ export const book = {
   subtitle: "100 ready-to-use ChatGPT prompts for design, planning and project delivery",
   pitch:
     "100 ready-to-use ChatGPT prompts that help architects, interior designers, civil engineers, 3D visualisers and students plan, design, document and deliver projects faster.",
-  pricePaise: 49900, // ₹499 before tax; GST is added on top at checkout (see totalPaise below)
-  gstPercent: 18,
-  pages: 114, // the PDF buyers download (R2 key ai-blueprint.pdf)
+  pricePaise: 59900, // ₹599 including GST: the amount every order charges
+  gstPercent: 5,
+  mrpPaise: 120000, // ₹1,200, struck through beside the offer price
+  offer: "Special offer for the first 100 buyers",
+  pages: 141, // the PDF buyers download (R2 key ai-blueprint.pdf)
   readingTime: "About 5 hours", // PLACEHOLDER
   chaptersCount: 10,
   language: "English",
@@ -23,11 +25,18 @@ export const book = {
 
 export type Book = typeof book;
 
-// The book is priced before tax and GST is added on top. Every charge uses totalPaise, worked out here once:
-// ₹499 + 18% GST (₹89.82) = ₹588.82.
-export const gstPaise = Math.round((book.pricePaise * book.gstPercent) / 100);
-export const totalPaise = book.pricePaise + gstPaise;
-export const priceLabel = `${formatINR(book.pricePaise)} + GST`;
+// The price includes GST. Every charge uses totalPaise; the tax inside it is shown on cart and checkout:
+// ₹599 = ₹570.48 + 5% GST (₹28.52).
+export const totalPaise = book.pricePaise;
+export const gstPaise = totalPaise - Math.round((totalPaise * 100) / (100 + book.gstPercent));
+export const priceLabel = formatINR(totalPaise);
+
+// The free gift that comes with every copy (R2 key photo-editing-prompts.pdf, served by /api/download?f=bonus).
+export const bonus = {
+  title: "Exclusive Photo Editing Prompts Collection",
+  short: "Photo editing prompts",
+  pages: 11,
+} as const;
 
 // What every prompt in the book comes with, and who the book is for. Shown beside the contents.
 export const promptIncludes = [
