@@ -5,7 +5,7 @@
 export const book = {
   id: "thresholds-ebook",
   title: "AI Blueprint",
-  pageSubtitle: "Architect, Interior", // shown under the title on the site only, never on the cover
+  pageSubtitle: "Architects, Interior Designers, Civil Engineers, 3D Visualisers", // under the title in the site hero
   subtitle: "100 ready-to-use ChatGPT prompts for design, planning and project delivery",
   pitch:
     "100 ready-to-use ChatGPT prompts that help architects, interior designers, civil engineers, 3D visualisers and students plan, design, document and deliver projects faster.",
@@ -83,11 +83,11 @@ export const footerBand = {
   ],
 } as const;
 
-// The three figures under the hero title.
+// The three figures under the hero title. On a phone only the figure and the one-word short label show.
 export const heroStats = [
-  { figure: "100", label: "Ready-to-use prompts", line: "Practical, copy-and-paste ChatGPT prompts." },
-  { figure: "10", label: "Professional chapters", line: "Covering architecture and interior design." },
-  { figure: "One", label: "Complete workflow", line: "From initial concept to final presentation." },
+  { figure: "100", short: "Prompts", label: "Ready-to-use prompts", line: "Practical, copy-and-paste ChatGPT prompts." },
+  { figure: "10", short: "Chapters", label: "Professional chapters", line: "Covering architecture and interior design." },
+  { figure: "One", short: "Workflow", label: "Complete workflow", line: "From initial concept to final presentation." },
 ] as const;
 
 export const toc = [
