@@ -5,11 +5,11 @@ import { animate, motion, useMotionValue, useReducedMotion, useSpring, useTransf
 import { book } from "@/content/book";
 import { BookCover } from "./book-cover";
 import { BookBody, FrontBoardEdges } from "./book-3d";
-import { BuyPage, ChapterOpener, LEAVES } from "./inside-pages";
+import { BuyPage, COVER_INSIDE, LEAVES, PdfPage } from "./inside-pages";
 
 // The hero book, a hardcover seen from a little above with its spine turned toward you. It tilts toward the pointer, and a click swings
-// the cover open on its spine to the Chapter 01 spread. From there the visitor turns pages like a real book: click the
-// right-hand page to turn it over, the left-hand page to turn it back.
+// the cover open on its spine to the title page and "How to use this handbook", real pages of the book. From there the
+// visitor turns pages like a real book: click the right-hand page to turn it over, the left-hand page to turn it back.
 
 // A turned leaf lies just inside the open cover; each later one sits slightly on top of the one before.
 const turnedAngle = (k: number) => -136 + k * 1.2;
@@ -21,6 +21,11 @@ export function HeroBook() {
   const openness = useMotionValue(0);
   const [open, setOpen] = useState(false);
   const [turned, setTurned] = useState(0); // leaves turned over to the left
+  const [opened, setOpened] = useState(false); // once true, every page image loads; before that only the first spread
+  const openBook = () => {
+    setOpen(true);
+    setOpened(true);
+  };
   const close = () => {
     setOpen(false);
     setTurned(0);
@@ -74,7 +79,8 @@ export function HeroBook() {
         py.set(0);
       }}
     >
-      <div className="relative pb-10 pl-10 pr-4">
+      {/* Open, the two pages are wider than a phone, so the book shrinks there to keep both in view. */}
+      <div className={`relative pb-10 pl-10 pr-4 transition-transform duration-700 ${open ? "max-sm:scale-[0.66]" : ""}`}>
         {/* Contact shadow on the table */}
         <div
           className="pointer-events-none absolute inset-x-[6%] bottom-3 h-14 rounded-[50%] bg-[radial-gradient(closest-side,rgb(42_30_22/0.38),transparent)] blur-md"
@@ -129,10 +135,10 @@ export function HeroBook() {
                     transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 60, damping: 15 }}
                   >
                     <div className="absolute inset-0 [backface-visibility:hidden]">
-                      {front}
+                      <PdfPage img={front} side="right" show={opened || k === 0} />
                     </div>
                     <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)]">
-                      {back}
+                      <PdfPage img={back} side="left" show={opened} />
                     </div>
                   </motion.div>
                 );
@@ -144,12 +150,12 @@ export function HeroBook() {
               tabIndex={0}
               aria-expanded={open}
               aria-label={open ? "Close the book" : `Open ${book.title}`}
-              onClick={() => (open ? close() : setOpen(true))}
+              onClick={() => (open ? close() : openBook())}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
                   if (open) close();
-                  else setOpen(true);
+                  else openBook();
                 }
               }}
               className="pointer-events-auto absolute inset-0 origin-left cursor-pointer [transform-style:preserve-3d] focus-visible:outline-offset-8"
@@ -160,7 +166,7 @@ export function HeroBook() {
                 <span className="b3-gloss" aria-hidden />
               </div>
               <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)]">
-                <ChapterOpener n={1} />
+                <PdfPage img={COVER_INSIDE} side="left" />
               </div>
               <FrontBoardEdges />
             </motion.div>
