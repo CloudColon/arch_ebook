@@ -105,12 +105,12 @@ export const toc = [
 
 export const testimonials = [
   {
-    quote: "I have read many books on the Indian house. This is the first one I keep on site, not on the shelf.",
+    quote: "I have read many ebooks, but this is the first one I have kept handy on my computer. I use it daily in all my projects.",
     name: "Rohan Kelkar", // PLACEHOLDER
     role: "Partner, Kelkar Iyer Architects",
   },
   {
-    quote: "Clear enough for a client, deep enough for a practice. The courtyard chapter changed how our studio writes every brief.",
+    quote: "Clear enough for a first-time AI user. I love the ready-to-use prompts.",
     name: "Sana Qureshi", // PLACEHOLDER
     role: "Founder, Atelier Qureshi",
   },
