@@ -15,7 +15,7 @@ export function OfferLine({ className = "" }: { className?: string }) {
         </p>
       </OfferOnly>
       <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-4 pt-3">
-        <span className="display text-4xl leading-none text-accent">
+        <span className="text-[2rem] font-bold leading-none tracking-tight text-accent lining-nums tabular-nums">
           <Price />
         </span>
         <WasPrice className="text-lg text-ink-3" />

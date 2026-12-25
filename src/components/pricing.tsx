@@ -56,7 +56,7 @@ export function Pricing() {
                   <p className="annot text-accent">{book.offer}</p>
                 </OfferOnly>
                 <p className="mt-3 flex items-baseline gap-3">
-                  <span className="display text-6xl">
+                  <span className="text-5xl font-bold tracking-tight text-accent lining-nums tabular-nums">
                     <Price />
                   </span>
                   <WasPrice className="text-lg text-ink-3" />
