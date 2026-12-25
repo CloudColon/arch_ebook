@@ -1,13 +1,16 @@
-import overview from "@/assets/book-overview.jpg";
-import spreads from "@/assets/sample-spreads.jpg";
+import inside from "@/assets/inside-ai-blueprint.jpg";
 import { book } from "@/content/book";
 import { BuyButton } from "./cart";
 import { SectionMark } from "./section-mark";
 
-// Pages from the book. Each image opens full size in a new tab, since the page text is small on a phone.
+// One sheet showing what is inside: the ten chapters with their prompt ranges and the outputs they lead to.
+// It opens full size in a new tab, since the small text is hard to read on a phone.
 const pages = [
-  { img: overview, alt: `${book.title}: chapter spreads and the professional outputs inside the book`, caption: "Chapters and outputs" },
-  { img: spreads, alt: `${book.title}: cover, foreword and sample prompt pages`, caption: "Sample pages" },
+  {
+    img: inside,
+    alt: `Inside ${book.title}: 100 ready-to-use ChatGPT prompts in ${book.chaptersCount} chapters, from project brief to client presentation`,
+    caption: "What you will find inside",
+  },
 ];
 
 export function Sample() {
@@ -18,7 +21,7 @@ export function Sample() {
           <SectionMark n="III">Look inside the book</SectionMark>
         </header>
 
-        <div className="mt-12 grid gap-10 md:ml-[8.333%]">
+        <div className="mt-12 grid max-w-[760px] gap-10 md:ml-[8.333%]">
           {pages.map((p) => (
             <figure key={p.caption}>
               <a href={p.img.src} target="_blank" rel="noopener noreferrer" className="block border border-line bg-paper">
