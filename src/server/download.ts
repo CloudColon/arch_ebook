@@ -71,7 +71,6 @@ export async function emailDownloadLink(order: Order, origin: string) {
     bonusUrl,
     "",
     `The links work until ${until}. Save the files to your device before then.`,
-    `You can also keep reading online: ${origin}/read/1`,
     "",
     `Order ID: ${order.id}`,
     "Questions? Just reply to this email.",
@@ -84,7 +83,6 @@ export async function emailDownloadLink(order: Order, origin: string) {
 <p><a href="${url}" style="display:inline-block;background:#1f2a5c;color:#f7f5ef;padding:12px 22px;text-decoration:none;font-weight:600">Download the PDF</a></p>
 <p>Your bonus gift, <b>${esc(bonus.title)}</b>:<br><a href="${bonusUrl}" style="display:inline-block;margin-top:6px;border:1px solid #1f2a5c;color:#1f2a5c;padding:10px 20px;text-decoration:none;font-weight:600">Download the bonus gift</a></p>
 <p style="color:#c0161d;font-weight:800;font-size:17px">The links work until ${until}. Save the files to your device before then.</p>
-<p>You can also keep reading online: <a href="${origin}/read/1">${origin}/read/1</a></p>
 <p style="color:#686c7b;font-size:13px">Order ID: ${order.id}<br>Questions? Just reply to this email.<br>${business.brand}</p>
 </div>`;
 
