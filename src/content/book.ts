@@ -13,7 +13,8 @@ export const book = {
   mrpPaise: 120000, // ₹1,200: the regular price, struck through beside the offer price while the offer runs
   offerPricePaise: 59900, // ₹599: the launch price for the first offerSeats paid orders
   offerSeats: 100,
-  offer: "Special offer for the first 100 buyers",
+  offer: "Limited time offer",
+  downloadHours: 48, // how long the emailed PDF links work after payment
   pages: 141, // the PDF buyers download (R2 key ai-blueprint.pdf)
   readingTime: "About 5 hours", // PLACEHOLDER
   chaptersCount: 10,

@@ -12,7 +12,7 @@ import type { PaymentProvider, PaymentResult } from "./types";
 // 2. verifyCallback: never trusts the return URL. It asks Cashfree for the order (GET /pg/orders/{id}) and
 //    counts it as paid only when order_status is PAID and the amount matches ours.
 // 3. The webhook (/api/payment/cashfree/webhook) does the same check, so a buyer who closes the tab after
-//    paying still gets the book and the 24-hour PDF email.
+//    paying still gets the book and the 48-hour PDF email.
 //
 // Env (Worker secrets in production, .dev.vars locally):
 //   CASHFREE_CLIENT_ID, CASHFREE_CLIENT_SECRET   from the Cashfree dashboard (Developers > API keys)

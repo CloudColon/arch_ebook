@@ -2,17 +2,16 @@ import { Check, Gift } from "@phosphor-icons/react/dist/ssr";
 import { bonus, book, formatINR } from "@/content/book";
 import { ClosedBook } from "./book-3d";
 import { BuyButton } from "./cart";
-import { OfferOnly, Price, SeatsLeft, WasPrice } from "./offer";
+import { OfferOnly, Price, WasPrice } from "./offer";
 import { SectionMark } from "./section-mark";
 import { Reveal } from "./motion";
 
 const included = [
   `All ${book.chaptersCount} chapters, ${book.pages} pages`,
   "Read in the browser on phone, tablet or laptop",
-  "A PDF copy by email, the link open for 24 hours",
+  `A PDF copy by email, the link open for ${book.downloadHours} hours`,
   `Bonus gift: ${bonus.title} (${bonus.pages} pages, PDF)`,
   "Your reading place is remembered",
-  "Corrections to this edition at no extra cost",
   "Access restored any time with your order ID",
 ];
 
@@ -61,7 +60,6 @@ export function Pricing() {
                   </span>
                   <WasPrice className="text-lg text-ink-3" />
                 </p>
-                <SeatsLeft className="mt-2 inline-block border border-gold px-2 py-0.5 font-mono text-xs text-accent" />
                 <p className="mt-2 text-sm text-ink-2">Inclusive of {book.gstPercent}% GST. The PDF links are emailed right after payment.</p>
                 <p className="mt-5 flex items-start gap-3 border-t border-line pt-4 text-sm">
                   <Gift size={22} className="shrink-0 text-gold" weight="duotone" />

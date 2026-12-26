@@ -4,11 +4,11 @@ import { bonus, book, business, formatINR } from "@/content/book";
 import type { Order } from "./orders";
 import { sendMail, smtpConfigured } from "./smtp";
 
-// The book PDF and the bonus gift are sold as a 24-hour signed link: "<orderId>.<expiresAtSeconds>.<hmac>".
+// The book PDF and the bonus gift are sold as a 48-hour signed link: "<orderId>.<expiresAtSeconds>.<hmac>".
 // One token covers both files; `f` picks which. The files live in the R2 bucket bound as BOOKS, never in public/,
 // so they can only be fetched through /api/download.
 
-export const DOWNLOAD_HOURS = 24;
+export const DOWNLOAD_HOURS = book.downloadHours;
 export const DOWNLOAD_FILES = {
   book: { key: "ai-blueprint.pdf", name: "AI-Blueprint.pdf" },
   bonus: { key: "photo-editing-prompts.pdf", name: "Photo-Editing-Prompts.pdf" },
@@ -21,7 +21,7 @@ function sign(payload: string) {
   return crypto.createHmac("sha256", s).update(`download:${payload}`).digest("base64url");
 }
 
-// The link runs for 24 hours from the payment, so the order page and the email show the same expiry.
+// The link runs for 48 hours from the payment, so the order page and the email show the same expiry.
 export function downloadExpiry(order: Order) {
   return new Date(new Date(order.paidAt ?? order.createdAt).getTime() + DOWNLOAD_HOURS * 3600_000);
 }
@@ -31,7 +31,7 @@ export function downloadUrl(order: Order, origin: string, file: DownloadFile = "
   return `${origin}/api/download?t=${encodeURIComponent(`${payload}.${sign(payload)}`)}${file === "book" ? "" : `&f=${file}`}`;
 }
 
-// The link for the order page, or undefined once the 24 hours are over.
+// The link for the order page, or undefined once the 48 hours are over.
 export function activeDownload(order: Order, origin: string) {
   const expires = downloadExpiry(order);
   return expires.getTime() > Date.now()

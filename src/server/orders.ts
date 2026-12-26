@@ -21,7 +21,7 @@ export type Order = {
   createdAt: string;
   paidAt?: string;
   termsAcceptedAt?: string; // when the buyer ticked the checkout checkbox
-  downloadEmailedAt?: string; // when the 24-hour PDF link was emailed
+  downloadEmailedAt?: string; // when the 48-hour PDF link was emailed
   termsVersion?: string; // the terms' "last updated" date they agreed to
   downloads?: { file: "book" | "bonus"; at: string }[]; // one entry per PDF served through /api/download
 };

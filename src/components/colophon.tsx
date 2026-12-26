@@ -15,7 +15,7 @@ const faqs = [
   },
   {
     q: "Can I download a PDF?",
-    a: "Yes. After payment we email you a link to download the PDF, and the link works for 24 hours. You can also read the book online any time.",
+    a: "Yes. After payment we email you a link to download the PDF, and the link works for 48 hours. You can also read the book online any time.",
   },
   {
     q: "What if the payment fails?",

@@ -3,7 +3,7 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getOrder, recordDownload } from "@/server/orders";
 import { DOWNLOAD_FILES, readDownloadToken, type DownloadFile } from "@/server/download";
 
-// GET /api/download?t=<token>[&f=bonus]: the book PDF, or the bonus gift, for a paid order while its 24-hour link is valid.
+// GET /api/download?t=<token>[&f=bonus]: the book PDF, or the bonus gift, for a paid order while its 48-hour link is valid.
 export async function GET(req: Request) {
   const params = new URL(req.url).searchParams;
   const which = (params.get("f") ?? "book") as DownloadFile;
@@ -12,7 +12,7 @@ export async function GET(req: Request) {
   const token = readDownloadToken(params.get("t") ?? "");
   if (!token) return new NextResponse("This download link is not valid.", { status: 403 });
   if (token.expired) {
-    return new NextResponse("This download link has expired. Links work for 24 hours after payment. Write to us with your order ID for a new one.", {
+    return new NextResponse("This download link has expired. Links work for 48 hours after payment. Write to us with your order ID for a new one.", {
       status: 410,
     });
   }

@@ -5,7 +5,7 @@ import { getOrder, updateOrder } from "../orders";
 import type { PaymentResult } from "./types";
 
 // Apply a verified gateway result to the order and, when paid, unlock reading in this browser
-// and email the 24-hour PDF link (once, on the first paid result).
+// and email the 48-hour PDF link (once, on the first paid result).
 export async function settlePayment(result: PaymentResult, origin: string) {
   const order = await getOrder(result.orderId);
   if (!order) return null;

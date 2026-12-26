@@ -135,7 +135,19 @@ export function CheckoutForm() {
       <form onSubmit={submit} noValidate className="grid content-start gap-6">
         <p className="text-ink-2">After payment you get an order ID on screen. Note it down: with it and this email you can read on any other device.</p>
         <Field name="name" label="Full name" autoComplete="name" error={errors.name} />
-        <Field name="email" label="Email" type="email" autoComplete="email" error={errors.email} />
+        <Field
+          name="email"
+          label="Email"
+          type="email"
+          autoComplete="email"
+          error={errors.email}
+          helper={
+            <>
+              <b className="block font-semibold text-ink">Kindly ensure that the email ID entered is correct, as the PDF will be mailed to the same email ID.</b>
+              <b className="mt-1 block font-extrabold text-[#c0161d]">The download link will be open for {book.downloadHours} hours.</b>
+            </>
+          }
+        />
         <Field name="phone" label="Mobile number" type="tel" autoComplete="tel" inputMode="tel" helper="Required by the bank for payment." error={errors.phone} />
         <Consent error={errors.agree} />
         {errors.form && (
@@ -205,7 +217,7 @@ function Field({
   error,
   helper,
   ...rest
-}: { name: string; label: string; error?: string; helper?: string } & React.InputHTMLAttributes<HTMLInputElement>) {
+}: { name: string; label: string; error?: string; helper?: React.ReactNode } & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <div>
       <label htmlFor={name} className="field-label">

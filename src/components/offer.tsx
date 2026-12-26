@@ -43,14 +43,3 @@ export function WasPrice({ className = "" }: { className?: string }) {
 export function OfferOnly({ children, otherwise = null }: { children: React.ReactNode; otherwise?: React.ReactNode }) {
   return <>{useOffer().active ? children : otherwise}</>;
 }
-
-// "37 of 100 left", once the count has loaded and while seats remain.
-export function SeatsLeft({ className = "" }: { className?: string }) {
-  const { active, left, seats } = useOffer();
-  if (!active || left === null) return null;
-  return (
-    <span className={className}>
-      {left} of {seats} left
-    </span>
-  );
-}

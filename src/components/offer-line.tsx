@@ -1,8 +1,8 @@
 import { Gift } from "@phosphor-icons/react/dist/ssr";
 import { book, formatINR } from "@/content/book";
-import { OfferOnly, Price, SeatsLeft, WasPrice } from "./offer";
+import { OfferOnly, Price, WasPrice } from "./offer";
 
-// The launch offer as a gold-edged ticket under the hero buttons: who it is for and the seats left, the price
+// The launch offer as a gold-edged ticket under the hero buttons: the offer line, the price
 // against the struck price with the saving, and the free bonus gift. After the 100th paid order it shows the
 // regular price with the gift.
 export function OfferLine({ className = "" }: { className?: string }) {
@@ -11,7 +11,6 @@ export function OfferLine({ className = "" }: { className?: string }) {
       <OfferOnly>
         <p className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-gold/70 px-4 py-2 font-mono text-[0.68rem] font-medium uppercase tracking-[0.1em] text-accent">
           <span>{book.offer}</span>
-          <SeatsLeft className="font-semibold" />
         </p>
       </OfferOnly>
       <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-4 pt-3">
